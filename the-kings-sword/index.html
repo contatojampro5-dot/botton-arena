@@ -297,7 +297,7 @@ body.lefty #btnSpec{right:auto;left:calc(var(--sl) + 4px + 18px*var(--bs))}
 @keyframes rdy{50%{box-shadow:inset 0 0 0 3px rgba(232,200,106,.9),0 5px 0 #2d2118,0 0 18px 4px rgba(232,200,106,.7)}}
 #ctx{bottom:calc(var(--sb) + 2px + 98px*var(--bs) + 8px + 70px*var(--bs))!important}
 .bar.xp{height:4px;margin-top:3px}.bar.xp i{background:linear-gradient(#f0d27a,#c9a24a);width:0}
-#toast{top:calc(var(--st) + 118px)!important}
+#toast{top:var(--toastY,calc(var(--st) + 118px))!important}
 #tut{position:absolute;left:50%;top:calc(var(--st) + 66px);transform:translateX(-50%);width:min(340px,50vw);padding:6px 10px 7px;display:flex;gap:8px;align-items:center;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:12px;line-height:1.25}
 #tut .tn{font-family:'Cinzel',serif;font-weight:800;font-size:11px;letter-spacing:1px;color:#5e412c;display:block}
 #tut button{flex:none;padding:4px 8px;font-size:10px;border-radius:7px;background:#b39b72;border:2px solid #6e4c32;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #4d3523}
@@ -402,7 +402,8 @@ body.hudx #res2{display:flex}
 }
 #selChip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 12px);z-index:4;display:flex;gap:5px;padding:4px;pointer-events:auto}
 #selChip.hide{display:none}
-#selChip button{font:700 13px Cinzel,serif;color:#f3ecd8;border-radius:8px;padding:6px 10px;min-height:34px}
+#selChip button{font:700 12px Cinzel,serif;color:#f3ecd8;border-radius:8px;padding:6px 10px;min-height:34px}
+#hud #selChip{max-width:calc(100vw - var(--sl) - var(--sr) - 176px*var(--bs) - 40px)}#selChip #scN{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#selChip #scX{flex:none}
 #selChip #scX{padding:6px 11px}
 
 /* ===== HUD profissional (v2): painéis escuros com filete dourado ===== */
@@ -2485,6 +2486,17 @@ const TUT=[
  ['Lutar','Segure Atacar perto dos inimigos. O botão Grito empurra e atordoa todos ao redor!',()=>G.tutAtk]];
 function tutOn(){return G&&!G.over&&!G.pvp&&!save.tut&&cfg.tut&&!G.m.endless}
 function tutEnd(){save.tut=1;persist();$('tut').classList.add('hide')}
+// o tutorial nunca cobre o HUD nem os botões: deitado vai para baixo, entre a seleção e os botões; em pé fica logo abaixo do HUD
+let tutPK='',tutPT=0;
+function hudLayout(){const now=performance.now();if(now-tutPT<400)return;tutPT=now;const el=$('tut');
+ const R=id=>{const e=$(id);return e&&!e.classList.contains('hide')&&e.offsetParent!==null?e.getBoundingClientRect():null};
+ const vw=innerWidth,vh=innerHeight,hl=R('hl'),hr=R('hr'),bb=R('btnBuild')||R('btnAtk'),ch=R('selChip'),wp=R('wpad'),ctx=R('ctx');
+ let st={left:'',right:'auto',top:'auto',bottom:'auto',width:'',transform:'none',maxWidth:''};const hb=Math.max(hl?hl.bottom:0,hr?hr.bottom:0);
+ if(vw>vh&&bb){let L=12,Rr=bb.left-10;if(ch)L=Math.max(L,ch.right+10);if(wp)L=Math.max(L,wp.right+10);const w=Math.min(440,Rr-L);
+  if(w>=230){st.left=Math.round(L+(Rr-L-w)/2)+'px';st.width=Math.round(w)+'px';st.bottom=Math.round(vh-Math.min(bb.bottom,vh-8)+4)+'px'}}
+ if(!st.width){let T=Math.max(hl?hl.bottom:0,hr?hr.bottom:0)+8;if(cfg.mini&&!(vw>vh))T=Math.max(T,miniY+92);st.top=Math.round(T)+'px';const w=Math.min(440,vw-24);st.left=Math.round((vw-w)/2)+'px';st.width=Math.round(w)+'px'}
+ const tv=!el.classList.contains('hide');if(tv){const k=JSON.stringify(st);if(k!==tutPK){tutPK=k;Object.assign(el.style,st)}}
+ let ty=hb+6;if(tv&&st.top!=='auto')ty=Math.max(ty,el.getBoundingClientRect().bottom+6);document.documentElement.style.setProperty('--toastY',Math.round(ty)+'px')}
 function tutStep(boss){
  const el=$('tut');if(!tutOn()||boss){el.classList.add('hide');return}
  if(G.near&&G.near.kind!=='hall')G.tutNear=true;
@@ -2538,7 +2550,7 @@ function income(){const pm=1+save.bonus.prod,o={wood:0,food:0,gold:0,stone:0,iro
  for(const b of G.blds){const m=PROD[b.lvl-1]*pm*(b.prot?PROT_P:1);
   const ef=eff(b);if(b.kind==='quarry')o.stone+=.8*m*ef;else if(b.kind==='mine')o.iron+=.5*m*ef;else if(b.kind==='house')o.gold+=.7*m*ef*HB.gold;else if(b.kind==='lumber')o.wood+=1.1*m*staffOf(b)*HB.wood;else if(b.kind==='mill')o.food+=1.1*m*ef*HB.food;
   else if(b.kind==='hall'){o.wood+=.8*m;o.food+=.3*m;o.gold+=.25*m;o.stone+=.2*m}}return o}
-function updateHud(){if(G.pvp)pvpHud();
+function updateHud(){if(G.pvp)pvpHud();hudLayout();
  const r=G.res,cap=capOf(),inc=income();
  for(const [k,id,cid] of[['wood','rWood','cWood'],['food','rFood','cFood'],['gold','rGold','cGold'],['stone','rStone','cStone'],['iron','rIron','cIron']]){
   const full=r[k]>=cap-.5;setTxt(id,Math.floor(r[k]));setTxt(id+'R',full?'CHEIO':inc[k]>.05?'+'+inc[k].toFixed(1)+'/s':'');$(cid).classList.toggle('full',full);const fe=$('f'+id.slice(1));if(fe)fe.style.width=Math.min(100,r[k]/cap*100)+'%'}
