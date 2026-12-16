@@ -16,6 +16,12 @@ Abra o `index.html` no navegador (precisa de internet para carregar o Three.js e
 
 ## Versões
 
+- Batalha de Vilas: sua vila é publicada e outros jogadores podem atacá-la (e você ataca a deles); mova a bandeira, solte as tropas, ganhe estrelas e troféus; 3 vilas de treino.
+- Roupas do herói (túnica, cota de malha, manto de nobre com coroa, peles vikings); cada origem tem elmo e brasão próprios no escudo; estilos de telhado para todas as construções.
+- Construções dentro de muro fechado ficam protegidas (+15% produção, −25% de dano); Sala de Guerra com mapa da vila para marcar onde escudos, guerreiros e arqueiros ficam.
+- Clima: chuva, tempestade com raios, neblina e neve, mudando o alcance das flechas e a velocidade.
+- Cenas de cinema (faixas pretas, câmera passeando, legendas) no começo de cada capítulo, no chefe e na história; narração por voz opcional.
+- Ferreiro martelando na bigorna com faíscas; sons de escudo quebrando, ordem de guerra, rajada de flechas, parede de escudos, chuva e trovão; mapa 3 um pouco mais justo.
 - Exército e população: casas dão moradores e impostos, moradores trabalham, soldados saem do povo; Quartel (10/20/30) e Cercado dos Arqueiros (20/32/45); relatório de baixas a cada amanhecer.
 - Sala de Guerra com formações, escudo com vida própria e bônus de flanco; HUD nova; Loja com estilos e limites pelo nível do Salão; Mercado.
 - Criação de personagem; campanhas de 10, 12 e 15 noites com história ao longo das noites; Salão até nível 5; salvamento automático e Continuar.
