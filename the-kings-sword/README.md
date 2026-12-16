@@ -16,6 +16,7 @@ Abra o `index.html` no navegador (precisa de internet para carregar o Three.js e
 
 ## Versões
 
+- Personagens realistas de papel: esqueleto com quadril, cintura, peito, ombro, cotovelo, punho, mão com dedos, joelho e bota; corpos magro/médio/forte/gordo; 6 cabelos e 5 barbas (sorteados na tropa e escolhidos no herói); pano com trama e capa/saia que balançam (metal, couro e madeira continuam duros).
 - Tela do herói no celular: deitado, o herói ficou grande e visível (tudo se ajusta a telas baixas); o herói aparece de frente e balança devagar (arrastando gira inteiro); em pé, os botões viram "🎲 Sortear" e "⚔ Pronto!" para caber.
 - Tela do herói nova, com cara de jogo: o herói em 3D gira num pedestal com luz (dá para girar arrastando), nome numa faixa vermelha, barras de Ataque/Defesa/Riqueza/Exército, abas Presente/Origem/Visual com cartões grandes e ícones, bolinhas de cor, botão 🎲 Sortear visual e ⚔ Pronto para a batalha.
 - Organização com cara de jogo: menu com JOGAR em destaque e blocos Herói/Vilas/Missões (bolinha vermelha quando há prêmio); Ajuda separada por assuntos (Básico, Construir, Exército, Fazenda, Online); loja com explicação em cada aba, selo NOVO e bolinha nas abas; a Fazenda (plantações, curral, terreno) libera no Salão nível 2 com um cartão de NOVIDADE a cada nível do Salão; botão Guerra só aparece quando há quartel ou cercado; o prédio de comida virou "Moinho" (para não confundir com a aba Fazenda).
