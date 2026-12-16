@@ -16,6 +16,7 @@ Abra o `index.html` no navegador (precisa de internet para carregar o Three.js e
 
 ## Versões
 
+- Polimento: mapa da Sala de Guerra não vaza mais da janela; Batalha de Vilas encaixa construções que não cabiam, aviso de onde soltar tropas, salão derrubado vira ruína com fumaça, tropas não ficam paradas no salão caído; nome do herói em todos os textos; chuva mais leve.
 - Batalha de Vilas: sua vila é publicada e outros jogadores podem atacá-la (e você ataca a deles); mova a bandeira, solte as tropas, ganhe estrelas e troféus; 3 vilas de treino.
 - Roupas do herói (túnica, cota de malha, manto de nobre com coroa, peles vikings); cada origem tem elmo e brasão próprios no escudo; estilos de telhado para todas as construções.
 - Construções dentro de muro fechado ficam protegidas (+15% produção, −25% de dano); Sala de Guerra com mapa da vila para marcar onde escudos, guerreiros e arqueiros ficam.
