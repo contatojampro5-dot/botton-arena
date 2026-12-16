@@ -325,6 +325,23 @@ body.lefty #btnSpec{right:auto;left:calc(var(--sl) + 4px + 18px*var(--bs))}
 .mrow{display:flex;gap:8px;margin-top:10px}
 .mrow .mb{margin-top:0;flex:1;justify-content:center;padding:9px 6px;font-size:clamp(10px,1.9vw,13px);letter-spacing:.5px;gap:7px}
 .mrow .mb svg{width:1.3em;height:1.3em}
+.mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:clamp(6px,1.6vh,11px) 4px;border-radius:13px;cursor:pointer;text-align:center;min-width:0}
+.mt .mti{font-size:clamp(20px,4.2vh,28px);line-height:1.1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.mt b{font:800 clamp(11px,2vw,14px) Cinzel,serif;letter-spacing:1.5px;text-transform:uppercase}
+.mt small{font:700 9.5px 'Trebuchet MS',sans-serif;opacity:.82;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt .dot,.tab .dot{position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:#d23a2a;box-shadow:0 0 0 2px #f6e7bd}.dot.hide{display:none}
+.htabs{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:2px 0 8px;position:sticky;top:-8px;z-index:2;padding:6px 0;background:linear-gradient(#efe2bd 75%,rgba(239,226,189,0))}
+.htabs button{font:800 11.5px 'Trebuchet MS',sans-serif;border:2px solid #8a6a44;border-radius:20px;background:#f6ecd0;color:#5e412c;padding:5px 11px;cursor:pointer}
+.htabs button.on{background:linear-gradient(#78a655,#4a7036);color:#fff;border-color:#22361a}
+#shop .tab{position:relative}#shop .tsub{grid-column:1/-1;text-align:center;font:700 11.5px 'Trebuchet MS',sans-serif;color:#5e412c;margin:0 0 6px}
+#shop .new{position:absolute;top:6px;left:7px;font:900 9.5px 'Trebuchet MS',sans-serif;background:#d23a2a;color:#fff;border-radius:9px;padding:1px 6px;letter-spacing:.5px}
+#shop .tlock{grid-column:1/-1;text-align:center;padding:22px 12px;border:2px dashed #8a6a44;border-radius:14px;background:rgba(255,255,255,.35);color:#3a2a1c;font:700 12.5px 'Trebuchet MS',sans-serif}#shop .tlock b{display:block;font:900 16px Cinzel,serif;margin:6px 0}
+#unl{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:60;width:min(380px,90vw);transition:.25s;text-align:center;padding:14px 16px 12px;border-radius:16px}
+#unl.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#unl .uh{font:900 12px 'Trebuchet MS',sans-serif;letter-spacing:3px;color:#a8402f}#unl h3{font:900 20px Cinzel,serif;margin:2px 0 8px;color:#3a2a1c}
+#unl .ul{display:flex;flex-direction:column;gap:5px;text-align:left}#unl .ul div{display:flex;gap:9px;align-items:center;font:700 12px 'Trebuchet MS',sans-serif;color:#3a2a1c;background:rgba(255,255,255,.45);border-radius:10px;padding:5px 8px}#unl .ul span{font-size:22px}
+#unl .btn{margin-top:10px}
 .ach{display:flex;align-items:center;gap:11px;padding:7px 0;border-bottom:1.5px dashed rgba(94,65,44,.3);font-family:'Trebuchet MS',sans-serif;font-weight:600;font-size:12.5px}
 .ach:last-child{border-bottom:0}.ach b{font-family:'Cinzel',serif;font-size:13.5px;display:block}
 .ach.lock{opacity:.5}.ach .bdg{font-size:15px}
@@ -623,6 +640,7 @@ body.editing #menu,body.editing #hud{display:none!important}
   <div id="bossBar" class="hp hide"><b id="bossName"></b><div class="bar red"><i id="bossHp"></i></div></div>
   <div id="announce"><div class="an-t"></div><div class="an-s"></div></div>
   <div id="toast"></div>
+  <div id="unl" class="hp"><div class="uh">🔓 NOVIDADE</div><h3 id="unlT"></h3><div class="ul" id="unlL"></div><div class="row2" style="display:flex;gap:6px;justify-content:center"><button class="btn wood" id="unlShop">Abrir loja</button><button class="btn" id="unlOk">Entendi</button></div></div>
   <div id="say"></div>
   <div id="report" class="hide"></div>
   <div id="wpad" class="hide"><button data-d="-1,0" aria-label="Esquerda">◀</button><div class="mid"><button data-d="0,-1" aria-label="Cima">▲</button><button data-d="0,1" aria-label="Baixo">▼</button></div><button data-d="1,0" aria-label="Direita">▶</button><button class="undo" aria-label="Desfazer">↶</button></div>
@@ -637,13 +655,15 @@ body.editing #menu,body.editing #hud{display:none!important}
     </div>
     <button class="mb pri hide" id="mCont"><svg class="ic"><use href="#i-play"/></svg><span>Continuar<small id="mContT"></small></span></button>
     <button class="mb pri" id="mPlay"><svg class="ic"><use href="#i-play"/></svg>Jogar</button>
-    <button class="mb wd" id="mHero"><svg class="ic"><use href="#i-hero"/></svg><span>Personagem<small id="mHeroT"></small></span></button>
-    <button class="mb wd" id="mPvp"><svg class="ic"><use href="#i-sword"/></svg><span>Batalha de Vilas<small id="mPvpT">ataque a vila de outros jogadores</small></span></button>
-    <button class="mb wd" id="mDay"><span style="font-size:19px;width:22px;text-align:center">📜</span><span>Missões do dia<small id="mDayT"></small></span></button>
+    <div class="mtiles">
+     <button class="mt wd" id="mHero"><span class="mti">🛡️</span><b>Herói</b><small id="mHeroT"></small></button>
+     <button class="mt wd" id="mPvp"><span class="mti">⚔️</span><b>Vilas</b><small id="mPvpT">ataque outros jogadores</small></button>
+     <button class="mt wd" id="mDay"><span class="mti">📜</span><b>Missões</b><small id="mDayT"></small><i class="dot hide" id="mDayDot"></i></button>
+    </div>
     <div class="mrow">
-     <button class="mb wd" id="mSet"><svg class="ic"><use href="#i-gear"/></svg>Ajustes</button>
-     <button class="mb wd" id="mHow"><svg class="ic"><use href="#i-book"/></svg>Ajuda</button>
-     <button class="mb wd" id="mAch"><svg class="ic"><use href="#i-trophy"/></svg>Conquistas</button>
+     <button class="mb wd sm" id="mSet" aria-label="Ajustes"><svg class="ic"><use href="#i-gear"/></svg>Ajustes</button>
+     <button class="mb wd sm" id="mHow" aria-label="Ajuda"><svg class="ic"><use href="#i-book"/></svg>Ajuda</button>
+     <button class="mb wd sm" id="mAch" aria-label="Conquistas"><svg class="ic"><use href="#i-trophy"/></svg>Conquistas</button>
     </div>
     <div class="mfoot" id="mFoot"></div>
   </div>
@@ -701,30 +721,31 @@ body.editing #menu,body.editing #hud{display:none!important}
 <div id="how" class="scr hide"><div class="sheet hp">
   <header><svg class="ic" style="width:22px;height:22px"><use href="#i-book"/></svg><h2>Como jogar</h2><button class="rb wd" id="howX"><svg class="ic"><use href="#i-x"/></svg></button></header>
   <div class="sbody how">
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-hero"/></svg></span><div><b>Mover</b>Arraste o dedo na metade esquerda da tela. No computador: WASD ou setas.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-sword"/></svg></span><div><b>Lutar</b>Segure <b style="display:inline">Atacar</b> perto dos inimigos. No computador: Espaço. Wulfgar se cura perto do Salão.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-hammer"/></svg></span><div><b>Loja e construção</b>Toque em <b style="display:inline">Loja</b>, escolha a aba (Defesas, Economia, Exército ou Mercado), o estilo e a construção, e toque em <b style="display:inline">Colocar</b>. Cada obra leva um tempo; perto de Wulfgar ela anda mais rápido. O nível do Salão libera mais construções.</div></div>
-    <div class="hi"><span class="bdg">🧱</span><div><b>Muros</b>Coloque o primeiro muro e use as <b style="display:inline">setas</b> para continuar a fileira sem andar (segurar repete). ↶ desfaz a última peça ainda em obra. Os inimigos procuram a volta; se o muro estiver fechado, quebram o ponto mais fraco.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-horn"/></svg></span><div><b>Grito de guerra</b>O botão Grito (ou Q) empurra e atordoa os inimigos ao redor e cura os aliados. Recarrega em 24 s. Wulfgar sobe de nível ao derrotar inimigos.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-wrench"/></svg></span><div><b>Melhorar e reparar</b>Chegue perto de uma construção: aparecem os botões de melhorar (até nível 3; o Salão vai até o 5) e reparar.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-moon"/></svg></span><div><b>Dia e noite</b>De dia você produz e constrói. À noite os vikings atacam. Ao amanhecer chega o relatório: quantos soldados você perdeu e quantos restam. O jogo salva sozinho a cada amanhecer (botão Continuar).</div></div>
-    <div class="hi"><span class="bdg">🛖</span><div><b>População e trabalho</b>Cada Casa abriga 6 moradores por nível. Os moradores trabalham nas fazendas, lenhadores, pedreiras e minas; sem gente, a produção cai. Soldados também saem do povo — exército grande deixa menos gente trabalhando. Toque no contador 👥 para ver os detalhes.</div></div>
-    <div class="hi"><span class="bdg">✏️</span><div><b>Editar terreno</b>Na escolha do mapa, toque em ✏️ Editar terreno antes de jogar: desenhe estradas e rios (pontes aparecem sozinhas onde cruzam caminhos), erga morros, plante árvores e pedras, ou apague. O mar e as entradas vikings 🚩 ficam fixos. ⟲ Original volta o mapa como era.</div></div>
-    <div class="hi"><span class="bdg">🌱</span><div><b>Fazendinha</b>Na Loja › Fazenda, compre sementes (trigo, cenoura, repolho, abóbora, linho), toque em Plantar e coloque o canteiro no mapa. A planta cresce em etapas; o agricultor colhe e replanta sozinho enquanto houver semente. Chuva faz crescer mais rápido.</div></div>
-    <div class="hi"><span class="bdg">🐄</span><div><b>Curral e animais</b>Construa um Curral e, perto dele, compre galinhas, ovelhas, porcos e vacas (a vaca é a mais cara e a que mais rende). Cabem 4/6/8 animais conforme o nível. Se o curral cair, os animais fogem.</div></div>
-    <div class="hi"><span class="bdg">🗺️</span><div><b>Comprar terreno</b>Com o Salão nível 2, de dia e sem inimigos, compre terras novas na Loja › Fazenda: o mapa fica 20% maior a oeste, a leste e ao norte, com mais árvores. O mar continua no sul e as entradas vikings vão para a nova borda.</div></div>
-    <div class="hi"><span class="bdg">⚔</span><div><b>Batalha de Vilas</b>Ao amanhecer sua vila é publicada. No menu, ataque a vila de outro jogador: leve a bandeira até a borda e toque nas tropas para soltá-las. 50% destruída dá ★, o Salão dá ★ e tudo dá ★. O herói 👑 entra uma vez por batalha, com a armadura e a arma da forja.</div></div>
-    <div class="hi"><span class="bdg">🏹</span><div><b>Magias de ataque</b>Duas de cada por batalha, caem onde está a bandeira: 🏹 chuva de flechas (fere defensores e construções), 💚 cura e 🔥 fúria (mais dano e velocidade por 8 s).</div></div>
-    <div class="hi"><span class="bdg">🔥</span><div><b>Vingança, ranking e clãs</b>Se atacarem sua vila, você vê o aviso ao abrir o jogo e pode revidar (vingança dá troféus a mais). Defesa que aguenta dá troféus. Escolha um clã na Batalha de Vilas: quem usa o mesmo nome é aliado, não se ataca e soma no ranking.</div></div>
-    <div class="hi"><span class="bdg">🚩</span><div><b>Posições na Sala de Guerra</b>No mapa da Sala de Guerra, toque para marcar onde ficam a parede de escudos, os guerreiros e os arqueiros. As bandeiras aparecem no campo; "Tirar marca" volta ao normal.</div></div>
-    <div class="hi"><span class="bdg">🌧️</span><div><b>Clima</b>Cada noite tem um tempo: chuva e tempestade deixam todos mais lentos; neblina e neve encurtam o alcance das torres e arqueiros. O ícone fica no relógio.</div></div>
-    <div class="hi"><span class="bdg">🛡</span><div><b>Muralha protege</b>Construções dentro de um muro fechado produzem 15% a mais e levam 25% menos dano.</div></div>
-    <div class="hi"><span class="bdg">📜</span><div><b>Missões e presentes</b>Todo dia há 3 missões e um presente por entrar (dias seguidos rendem mais). Os prêmios viram recursos no começo da sua próxima partida.</div></div>
-    <div class="hi"><span class="bdg">☁️</span><div><b>Salvo na nuvem</b>Com o jogo aberto pelo Claude e conectado, o progresso fica salvo na sua conta e aparece em outro aparelho.</div></div>
-    <div class="hi"><span class="bdg">🎯</span><div><b>Exército</b>O Quartel treina guerreiros, lanceiros e escudeiros (escolha o tipo no cartão dele); cabem 10/20/30. O Cercado dos Arqueiros abriga 20/32/45 arqueiros que atiram de dentro dele. Cada recruta custa recursos, come no jantar e recebe soldo.</div></div>
-    <div class="hi"><span class="bdg">⚑</span><div><b>Sala de Guerra</b>Dê ordens por tropa: parede de escudos (escudos na frente com vida própria, lanças atrás), atacar pelos flancos, por trás ou dividir, arqueiros a distância. Golpes pelos lados e pelas costas causam +50%. Use os planos prontos se tiver pressa.</div></div>
-    <div class="hi"><span class="bdg">🙂</span><div><b>Moral e vizinhança</b>Moral alto dá mais ouro e mais força às tropas; a Taverna ajuda e cura quem está perto. Casa perto do Salão, Fazenda perto de casas e produção perto do Armazém rendem mais.</div></div>
-    <div class="hi"><span class="bdg"><svg class="ic"><use href="#i-hero"/></svg></span><div><b>Seu Thegn</b>No menu, em Personagem, escolha o nome, o Presente do Rei (Guerreiro, Ferreiro, Administrador, Arqueiro, Fazendeiro ou Comerciante), a origem e o visual. Cada escolha dá bônus diferentes.</div></div>
+  <div class="htabs" id="howTabs"><button data-c="base" class="on">🎮 Básico</button><button data-c="build">🏗️ Construir</button><button data-c="army">⚔️ Exército</button><button data-c="farm">🌱 Fazenda</button><button data-c="net">🌐 Online</button></div>
+    <div class="hi" data-c="base"><span class="bdg"><svg class="ic"><use href="#i-hero"/></svg></span><div><b>Mover</b>Arraste o dedo na metade esquerda da tela. No computador: WASD ou setas.</div></div>
+    <div class="hi" data-c="base"><span class="bdg"><svg class="ic"><use href="#i-sword"/></svg></span><div><b>Lutar</b>Segure <b style="display:inline">Atacar</b> perto dos inimigos. No computador: Espaço. Wulfgar se cura perto do Salão.</div></div>
+    <div class="hi" data-c="base"><span class="bdg"><svg class="ic"><use href="#i-horn"/></svg></span><div><b>Grito de guerra</b>O botão Grito (ou Q) empurra e atordoa os inimigos ao redor e cura os aliados. Recarrega em 24 s. Wulfgar sobe de nível ao derrotar inimigos.</div></div>
+    <div class="hi" data-c="base"><span class="bdg"><svg class="ic"><use href="#i-moon"/></svg></span><div><b>Dia e noite</b>De dia você produz e constrói. À noite os vikings atacam. Ao amanhecer chega o relatório: quantos soldados você perdeu e quantos restam. O jogo salva sozinho a cada amanhecer (botão Continuar).</div></div>
+    <div class="hi" data-c="base"><span class="bdg">🌧️</span><div><b>Clima</b>Cada noite tem um tempo: chuva e tempestade deixam todos mais lentos; neblina e neve encurtam o alcance das torres e arqueiros. O ícone fica no relógio.</div></div>
+    <div class="hi" data-c="base"><span class="bdg"><svg class="ic"><use href="#i-hero"/></svg></span><div><b>Seu Thegn</b>No menu, em Herói, escolha o nome, o Presente do Rei (Guerreiro, Ferreiro, Administrador, Arqueiro, Fazendeiro ou Comerciante), a origem e o visual. Cada escolha dá bônus diferentes.</div></div>
+    <div class="hi" data-c="base"><span class="bdg">☁️</span><div><b>Salvo na nuvem</b>Com o jogo aberto pelo Claude e conectado, o progresso fica salvo na sua conta e aparece em outro aparelho.</div></div>
+    <div class="hi" data-c="build"><span class="bdg"><svg class="ic"><use href="#i-hammer"/></svg></span><div><b>Loja e construção</b>Toque em <b style="display:inline">Loja</b>, escolha a aba (Defesas, Economia, Exército ou Mercado), o estilo e a construção, e toque em <b style="display:inline">Colocar</b>. Cada obra leva um tempo; perto de Wulfgar ela anda mais rápido. O nível do Salão libera mais construções.</div></div>
+    <div class="hi" data-c="build"><span class="bdg">🧱</span><div><b>Muros</b>Coloque o primeiro muro e use as <b style="display:inline">setas</b> para continuar a fileira sem andar (segurar repete). ↶ desfaz a última peça ainda em obra. Os inimigos procuram a volta; se o muro estiver fechado, quebram o ponto mais fraco.</div></div>
+    <div class="hi" data-c="build"><span class="bdg"><svg class="ic"><use href="#i-wrench"/></svg></span><div><b>Melhorar e reparar</b>Chegue perto de uma construção: aparecem os botões de melhorar (até nível 3; o Salão vai até o 5) e reparar.</div></div>
+    <div class="hi" data-c="build"><span class="bdg">🛡</span><div><b>Muralha protege</b>Construções dentro de um muro fechado produzem 15% a mais e levam 25% menos dano.</div></div>
+    <div class="hi" data-c="build"><span class="bdg">🛖</span><div><b>População e trabalho</b>Cada Casa abriga 6 moradores por nível. Os moradores trabalham nas fazendas, lenhadores, pedreiras e minas; sem gente, a produção cai. Soldados também saem do povo — exército grande deixa menos gente trabalhando. Toque no contador 👥 para ver os detalhes.</div></div>
+    <div class="hi" data-c="build"><span class="bdg">🙂</span><div><b>Moral e vizinhança</b>Moral alto dá mais ouro e mais força às tropas; a Taverna ajuda e cura quem está perto. Casa perto do Salão, Moinho perto de casas e produção perto do Armazém rendem mais.</div></div>
+    <div class="hi" data-c="build"><span class="bdg">✏️</span><div><b>Editar terreno</b>Na escolha do mapa, toque em ✏️ Editar terreno antes de jogar: desenhe estradas e rios (pontes aparecem sozinhas onde cruzam caminhos), erga morros, plante árvores e pedras, ou apague. O mar e as entradas vikings 🚩 ficam fixos. ⟲ Original volta o mapa como era.</div></div>
+    <div class="hi" data-c="army"><span class="bdg">🎯</span><div><b>Exército</b>O Quartel treina guerreiros, lanceiros e escudeiros (escolha o tipo no cartão dele); cabem 10/20/30. O Cercado dos Arqueiros abriga 20/32/45 arqueiros que atiram de dentro dele. Cada recruta custa recursos, come no jantar e recebe soldo.</div></div>
+    <div class="hi" data-c="army"><span class="bdg">⚑</span><div><b>Sala de Guerra</b>Dê ordens por tropa: parede de escudos (escudos na frente com vida própria, lanças atrás), atacar pelos flancos, por trás ou dividir, arqueiros a distância. Golpes pelos lados e pelas costas causam +50%. Use os planos prontos se tiver pressa.</div></div>
+    <div class="hi" data-c="army"><span class="bdg">🚩</span><div><b>Posições na Sala de Guerra</b>No mapa da Sala de Guerra, toque para marcar onde ficam a parede de escudos, os guerreiros e os arqueiros. As bandeiras aparecem no campo; "Tirar marca" volta ao normal.</div></div>
+    <div class="hi" data-c="farm"><span class="bdg">🌱</span><div><b>Fazendinha</b>Na Loja › Fazenda, compre sementes (trigo, cenoura, repolho, abóbora, linho), toque em Plantar e coloque o canteiro no mapa. A planta cresce em etapas; o agricultor colhe e replanta sozinho enquanto houver semente. Chuva faz crescer mais rápido.</div></div>
+    <div class="hi" data-c="farm"><span class="bdg">🐄</span><div><b>Curral e animais</b>Construa um Curral e, perto dele, compre galinhas, ovelhas, porcos e vacas (a vaca é a mais cara e a que mais rende). Cabem 4/6/8 animais conforme o nível. Se o curral cair, os animais fogem.</div></div>
+    <div class="hi" data-c="farm"><span class="bdg">🗺️</span><div><b>Comprar terreno</b>Com o Salão nível 2, de dia e sem inimigos, compre terras novas na Loja › Fazenda: o mapa fica 20% maior a oeste, a leste e ao norte, com mais árvores. O mar continua no sul e as entradas vikings vão para a nova borda.</div></div>
+    <div class="hi" data-c="net"><span class="bdg">⚔</span><div><b>Batalha de Vilas</b>Ao amanhecer sua vila é publicada. No menu, ataque a vila de outro jogador: leve a bandeira até a borda e toque nas tropas para soltá-las. 50% destruída dá ★, o Salão dá ★ e tudo dá ★. O herói 👑 entra uma vez por batalha, com a armadura e a arma da forja.</div></div>
+    <div class="hi" data-c="net"><span class="bdg">🏹</span><div><b>Magias de ataque</b>Duas de cada por batalha, caem onde está a bandeira: 🏹 chuva de flechas (fere defensores e construções), 💚 cura e 🔥 fúria (mais dano e velocidade por 8 s).</div></div>
+    <div class="hi" data-c="net"><span class="bdg">🔥</span><div><b>Vingança, ranking e clãs</b>Se atacarem sua vila, você vê o aviso ao abrir o jogo e pode revidar (vingança dá troféus a mais). Defesa que aguenta dá troféus. Escolha um clã na Batalha de Vilas: quem usa o mesmo nome é aliado, não se ataca e soma no ranking.</div></div>
+    <div class="hi" data-c="net"><span class="bdg">📜</span><div><b>Missões e presentes</b>Todo dia há 3 missões e um presente por entrar (dias seguidos rendem mais). Os prêmios viram recursos no começo da sua próxima partida.</div></div>
   </div>
   <div class="sfoot"><button class="btn wood" id="howStory">Rever a história</button><button class="btn" id="howBack"><svg class="ic"><use href="#i-back"/></svg>Voltar</button></div>
 </div></div>
@@ -848,7 +869,7 @@ const HCLS={
  ferreiro:{n:'Ferreiro',ic:'🔨',g:'Mestres de obra do reino trabalham para você.',p:['Construções +30% vida','Obras 35% mais rápidas','Melhorias 15% mais baratas']},
  administrador:{n:'Administrador',ic:'📜',g:'Escribas do rei organizam seu povo.',p:['+25% de ouro dos impostos','Armazéns guardam +40%','Cada casa abriga +2 moradores']},
  arqueiro:{n:'Arqueiro',ic:'🏹',g:'Os melhores arqueiros de Wessex juram lealdade.',p:['Arqueiros +25% dano','Arqueiros e torres +15% alcance','Cercado com +10 vagas']},
- fazendeiro:{n:'Fazendeiro',ic:'🌾',g:'Terras férteis e sementes do rei.',p:['Fazendas +35% comida','Jantar do povo 20% menor','População cresce 40% mais rápido']},
+ fazendeiro:{n:'Fazendeiro',ic:'🌾',g:'Terras férteis e sementes do rei.',p:['Moinhos e plantações +35% comida','Jantar do povo 20% menor','População cresce 40% mais rápido']},
  comerciante:{n:'Comerciante',ic:'⚖️',g:'Uma carta real abre os mercados para você.',p:['Tudo na loja 15% mais barato','+1 ouro por inimigo derrotado','Mercado com trocas 30% melhores']}};
 const HORI={
  saxao:{n:'Saxão',f:'🏴',d:'Nascido em Wessex, Inglaterra',p:'+10% madeira'},
@@ -878,7 +899,7 @@ const B={
  hall:{n:'Salão do Clã',ic:'🏛️',r:42,hp:700,cost:{wood:70,gold:40}},
  house:{n:'Casa',ic:'🛖',r:22,hp:130,cost:{wood:30},info:'abriga 6 moradores por nível · paga impostos'},
  lumber:{n:'Lenhador',ic:'🪓',r:22,hp:120,cost:{wood:20},info:'+madeira'},
- mill:{n:'Fazenda',ic:'🌾',r:24,hp:120,cost:{wood:40},info:'+comida · mais rendimento perto de casas'},
+ mill:{n:'Moinho',ic:'🌾',r:24,hp:120,cost:{wood:40},info:'+comida · mais rendimento perto de casas'},
  store:{n:'Armazém',ic:'📦',r:24,hp:150,cost:{wood:35},info:'+capacidade · produção vizinha +10%'},
  quarry:{n:'Pedreira',ic:'⛏️',r:23,hp:140,cost:{wood:40},info:'+pedra'},
  mine:{n:'Mina de Ferro',ic:'⚒️',r:24,hp:150,cost:{wood:40,stone:25},info:'+ferro · precisa de lenhador perto'},
@@ -907,9 +928,9 @@ const ANIM_K=Object.keys(ANIM);
 const penCap=b=>[4,6,8][Math.min(2,b.lvl-1)];
 const BUILD_LIST=['lumber','house','mill','quarry','mine','store','tower','wall','gate','barracks','range','tavern','forge','pen'];
 // loja: abas, limites pelo nível do salão e estilos à escolha
-const SHOP=[['def','Defesas','🛡️',['wall','gate','tower']],['eco','Economia','🌾',['house','lumber','mill','quarry','mine','store']],['army','Exército','⚔️',['barracks','range','forge','tavern']],['farm','Fazenda','🐄',['mill','pen']],['mkt','Mercado','⚖️',[]]];
+const SHOP=[['def','Defesas','🛡️',['wall','gate','tower']],['eco','Economia','🌾',['house','lumber','mill','quarry','mine','store']],['army','Exército','⚔️',['barracks','range','forge','tavern']],['farm','Fazenda','🐄',['pen']],['mkt','Mercado','⚖️',[]]];
 const TRADE=[[{wood:30},{gold:10}],[{food:30},{gold:10}],[{stone:20},{gold:10}],[{gold:15},{wood:30}],[{gold:15},{food:30}],[{gold:20},{stone:20}],[{gold:30},{iron:6}],[{wood:40},{stone:15}]];
-const LIM={house:[4,6,9,12,15],lumber:[2,3,3,4,5],mill:[2,3,4,5,6],quarry:[1,2,2,3,3],mine:[1,1,2,2,3],store:[1,1,2,2,3],tower:[2,4,6,8,10],wall:[40,70,110,150,200],gate:[2,3,4,5,6],barracks:[1,1,2,2,3],range:[1,1,2,2,3],tavern:[0,1,1,2,2],forge:[0,1,1,1,1],field:[4,6,8,10,12],pen:[1,2,2,3,3]};
+const LIM={house:[4,6,9,12,15],lumber:[2,3,3,4,5],mill:[2,3,4,5,6],quarry:[1,2,2,3,3],mine:[1,1,2,2,3],store:[1,1,2,2,3],tower:[2,4,6,8,10],wall:[40,70,110,150,200],gate:[2,3,4,5,6],barracks:[1,1,2,2,3],range:[1,1,2,2,3],tavern:[0,1,1,2,2],forge:[0,1,1,1,1],field:[0,6,8,10,12],pen:[0,2,2,3,3]};
 const STY={wall:[['Paliçada','estacas de madeira',1],['Muro de pedra','aguenta o dobro',2],['Muralha','pedra reforçada com ferro',3]],
  gate:[['Portão de madeira','simples e barato',1],['Portão reforçado','tábuas com pedra',2],['Portão de ferro','o mais duro de quebrar',3]],
  tower:[['Torre de madeira','flechas simples',1],['Torre de pedra','mais alcance e dano',2],['Torre real','a mais forte',3]],
@@ -1301,6 +1322,17 @@ function buySeed(k,n){const S=SEEDS[k];G.seeds=G.seeds||{};let got=0;for(let i=0
  if(!got){sfx('err');toast('Falta ouro para a semente');return 0}sfx('coin');return got}
 function buyAnimal(b,t){const A=ANIM[t];b.an=b.an||[];if(b.an.length>=penCap(b)){sfx('err');toast('Curral cheio — melhore o curral para caber mais');return}
  if(!canPay(A.cost)){sfx('err');toast('Faltam recursos para '+A.n.toLowerCase());return}pay(A.cost);b.an.push(mkAnim(b,t));sfx('coin');burst(b.x,b.y+8,10,C.paper,70,6);toast(A.ic+' '+A.n+' chegou ao curral!',1800);G.ctxKey='';if(t==='cow')ach('cow')}
+// novidades: o Salão libera coisas novas aos poucos (aparece um cartão e um selo NOVO na loja)
+function hallUnlock(lv){const L=[];G.newK=G.newK||{};
+ if(lv===2){G.newK.farm=1;G.newK.pen=1;L.push(['🌱','Fazenda','plantações, curral com animais e compra de terreno'])}
+ for(const k in LIM){if(k==='field'||k==='pen')continue;const a=LIM[k][lv-2]|0,b=LIM[k][lv-1]|0;if(a===0&&b>0){G.newK[k]=1;L.push([B[k].ic,B[k].n,B[k].info||''])}}
+ for(const k in STY)STY[k].forEach(v=>{if(v[2]===lv){G.newK[k]=1;L.push([B[k].ic,v[0],v[1]])}});
+ L.push(['🏗️','Mais construções','o limite de casas, torres e muros aumentou']);showUnl('Salão nível '+lv,L.slice(0,5))}
+function showUnl(t,L){const u=$('unl');setTxt('unlT',t);$('unlL').innerHTML='';for(const q of L){const d=document.createElement('div');const i=document.createElement('span');i.textContent=q[0];const x=document.createElement('div');x.style.cssText='display:block;background:none;padding:0';const b=document.createElement('b');b.textContent=q[1];const sm=document.createElement('small');sm.style.cssText='display:block;font-weight:600;opacity:.8';sm.textContent=q[2];x.appendChild(b);x.appendChild(sm);d.appendChild(i);d.appendChild(x);$('unlL').appendChild(d)}
+ u.classList.add('on');sfx('ach');clearTimeout(showUnl.h);showUnl.h=setTimeout(()=>u.classList.remove('on'),9000)}
+$('unlOk').onclick=()=>{$('unl').classList.remove('on');sfx('click')};$('unlShop').onclick=()=>{$('unl').classList.remove('on');if(G&&!G.over){shopTab=G.newK&&G.newK.farm?'farm':shopTab;openShop()}};
+function clearNew(t){if(!G||!G.newK)return;const tb=SHOP.find(x=>x[0]===t);if(!tb)return;for(const k of tb[3])delete G.newK[k];if(t==='farm')delete G.newK.farm}
+const TSUB={def:'Proteja o Salão: muros barram, torres atiram, portões deixam seu povo passar.',eco:'A vila produz sozinha: madeira, comida, ouro, pedra e ferro.',army:'Treine soldados e arqueiros. Eles defendem a vila à noite.',farm:'Plante sementes, crie animais e compre mais terras.'};
 function buyLand(){if(!G||G.pvp||G.over)return;if(G.land){toast('Estas terras já são suas');return}
  const no=t=>{sfx('err');toast(t,2600)};
  if(G.phase!=='day')return no('Só dá para comprar terreno de dia');if((G.hall.lvl||1)<2)return no('Precisa do Salão nível 2');
@@ -2436,7 +2468,7 @@ function renderDay(){const D=dailyRoll(),b=$('dayBody');let t='<div class="gd">�
  const all=D.m.every(q=>q.c);t+='<div class="gd">'+(all?'✔ Todas feitas hoje! Volte amanhã.':'Completando as 3: +5 🏆 de bônus.')+'</div>';
  const g=save.gift||{};if(Object.keys(g).length)t+='<div class="gd">Guardado para a próxima partida: '+giftTxt(g)+'</div>';
  b.innerHTML=t;b.querySelectorAll('[data-dq]').forEach(e=>e.onclick=()=>{const q=D.m[+e.dataset.dq];if(!q||q.c||q.n<q.g){sfx('err');return}q.c=1;giftAdd(dqReward(q));if(D.m.every(x=>x.c)){save.tro=(save.tro|0)+5;pvpPub()}sfx('win');persist();renderDay();dayHint()})}
-function dayHint(){const D=dailyRoll(),ok=D.m.filter(q=>q.n>=q.g&&!q.c).length,dn=D.m.filter(q=>q.c).length;const e=$('mDayT');if(e)e.textContent=ok?ok+' prêmio'+(ok>1?'s':'')+' para pegar!':dn+'/3 feitas · '+D.streak+' dia'+(D.streak>1?'s':'')+' seguido'+(D.streak>1?'s':'');$('mDay').classList.toggle('pri',ok>0)}
+function dayHint(){const D=dailyRoll(),ok=D.m.filter(q=>q.n>=q.g&&!q.c).length,dn=D.m.filter(q=>q.c).length;const e=$('mDayT');if(e)e.textContent=ok?ok+' prêmio'+(ok>1?'s':'')+' para pegar!':dn+'/3 feitas · '+D.streak+' dia'+(D.streak>1?'s':'')+' seguido'+(D.streak>1?'s':'');$('mDay').classList.toggle('pri',ok>0);const dt=$('mDayDot');if(dt)dt.classList.toggle('hide',!ok);if(e&&ok)e.textContent=ok+' para pegar!'}
 // ---------- tela de escolha ----------
 const pvEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pvRows=[];
@@ -2545,6 +2577,8 @@ function showMenu(){document.body.classList.remove('pvp','infoOpen');$('pvpHud')
  setTimeout(()=>{if(state==='menu')raidNotify()},1800);
  if(!world||OX||OY){setLand(0);buildWorld(MAPS[0])}
 }
+function howCat(c){document.querySelectorAll('#howTabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));document.querySelectorAll('.how .hi').forEach(e=>e.style.display=e.dataset.c===c?'':'none');const sb=document.querySelector('.how');if(sb)sb.scrollTop=0}
+document.querySelectorAll('#howTabs button').forEach(b=>b.onclick=()=>{howCat(b.dataset.c);sfx('click')});howCat('base');
 function hN(t){return String(t||'').replace(/Wulfgar/g,heroName())}
 function mapArt(i){
  const P=[{sky:['#bcd7e6','#e9eed8'],g:'#82965B',m:'#6f7f8c',w:'#5F8590'},{sky:['#9fb7b0','#cdd6c4'],g:'#527044',m:'#4f5f58',w:'#5F8590'},{sky:['#cfdde6','#f1f4f2'],g:'#dfe3da',m:'#9db0bd',w:'#7FA3B3'},{sky:['#c2a98a','#efe1c4'],g:'#6f8a4e',m:'#5a5248',w:'#5F8590'},{sky:['#5a2f3a','#d98a52'],g:'#3f4f33',m:'#3b2a30',w:'#5F8590'}][i];
@@ -2711,7 +2745,7 @@ function openSettings(){renderSettings();openScr('settings')}
 $('mSet').onclick=openSettings;$('pSet').onclick=openSettings;
 $('setBack').onclick=$('setX').onclick=()=>closeScr('settings');
 $('warX').onclick=$('warGo').onclick=closeWar;
-$('mHow').onclick=()=>openScr('how');$('mAch').onclick=()=>{buildAch();openScr('achScreen')};$('achBack').onclick=$('achX').onclick=()=>closeScr('achScreen');$('howBack').onclick=$('howX').onclick=()=>closeScr('how');
+$('mHow').onclick=()=>{howCat('base');openScr('how')};$('mAch').onclick=()=>{buildAch();openScr('achScreen')};$('achBack').onclick=$('achX').onclick=()=>closeScr('achScreen');$('howBack').onclick=$('howX').onclick=()=>closeScr('how');
 $('mPlay').onclick=()=>{initAudio();buildMenu();if(!save.intro)showStory(INTRO,()=>{save.intro=1;persist();openHero(()=>openScr('mapScreen'))});else if(!save.hero)openHero(()=>openScr('mapScreen'));else openScr('mapScreen')};
 $('mHero').onclick=()=>{initAudio();openHero()};
 $('mCont').onclick=()=>{initAudio();continueRun()};
@@ -2805,20 +2839,22 @@ $('mPvp').onclick=()=>{initAudio();sfx('click');if(!save.hero){openHero(openPvp)
 // ----- loja -----
 let shopTab='def';
 function openShop(){if(!G||G.over)return;mkThumbs();renderShop();openScr('shop');G.paused=true;G.shopP=true;sfx('click')}
-function closeShop(){closeScr('shop');if(G&&G.shopP){G.shopP=false;if($('pause').classList.contains('hide'))G.paused=false}}
-function renderShop(){$('shopTabs').innerHTML=SHOP.map(t=>'<div class="tab'+(t[0]===shopTab?' on':'')+'" data-t="'+t[0]+'">'+t[2]+' '+t[1]+'</div>').join('');
+function closeShop(){clearNew(shopTab);closeScr('shop');if(G&&G.shopP){G.shopP=false;if($('pause').classList.contains('hide'))G.paused=false}}
+function renderShop(){const NK=G.newK||{},bind=()=>$('shopTabs').querySelectorAll('.tab').forEach(e=>e.onclick=()=>{clearNew(shopTab);shopTab=e.dataset.t;renderShop();sfx('click')});
+ $('shopTabs').innerHTML=SHOP.map(t=>'<div class="tab'+(t[0]===shopTab?' on':'')+'" data-t="'+t[0]+'">'+t[2]+' '+t[1]+(t[0]!==shopTab&&(t[3].some(k=>NK[k])||(t[0]==='farm'&&NK.farm))?'<i class="dot"></i>':'')+'</div>').join('');
  $('shopRes').innerHTML=['gold','wood','stone','iron'].map(k=>'<span>'+svg(k)+Math.floor(G.res[k])+'</span>').join('');
- const tab=SHOP.find(t=>t[0]===shopTab);let h='<div class="sgrid">';
+ const tab=SHOP.find(t=>t[0]===shopTab);let h='<div class="sgrid">';if(TSUB[shopTab])h+='<div class="tsub">'+TSUB[shopTab]+'</div>';
+ if(shopTab==='farm'&&(G.hall.lvl||1)<2){h+='<div class="tlock"><span style="font-size:40px">🔒🌱</span><b>Fazenda</b>Melhore o Salão para o nível 2 e libere plantações, curral com animais e compra de terreno.<br><span style="opacity:.75">Chegue perto do Salão e toque no botão verde de melhorar.</span></div></div>';$('shopBody').innerHTML=h;bind();return}
  if(shopTab==='mkt'){const nm={wood:'madeira',food:'comida',gold:'ouro',stone:'pedra',iron:'ferro'};
   h+=TRADE.map((tr,i)=>{const [a,b2]=tr,ka=Object.keys(a)[0],kb=Object.keys(b2)[0],gv=Math.round(b2[kb]*(HB.trade||1));const ok=G.res[ka]>=a[ka];
    return '<div class="scard'+(ok?'':' poor')+'" data-tr="'+i+'"><div class="nm">Trocar</div><div class="cost" style="margin:6px 0">'+costHtml(a,true)+'</div><div style="font:900 16px Trebuchet MS">⬇</div><div class="cost" style="margin:6px 0">'+costHtml({[kb]:gv},false)+'</div><div class="inf">'+a[ka]+' de '+nm[ka]+' por '+gv+' de '+nm[kb]+'</div></div>'}).join('')+'</div><div style="text-align:center;font:600 11px Trebuchet MS,sans-serif;color:#5e412c;margin-top:9px">'+(HB.trade>1?'⚖️ Comerciante: suas trocas rendem 30% a mais.':'Mercadores passam pela vila: troque o que sobra pelo que falta.')+'</div>';
-  $('shopBody').innerHTML=h;$('shopTabs').querySelectorAll('.tab').forEach(e=>e.onclick=()=>{shopTab=e.dataset.t;renderShop();sfx('click')});
+  $('shopBody').innerHTML=h;bind();
   $('shopBody').querySelectorAll('[data-tr]').forEach(e=>e.onclick=()=>{const [a,b2]=TRADE[+e.dataset.tr],ka=Object.keys(a)[0],kb=Object.keys(b2)[0];if(G.res[ka]<a[ka]){sfx('err');toast('Faltam recursos');return}
    if(G.res[kb]>=capOf()){toast('Armazém cheio');sfx('err');return}G.res[ka]-=a[ka];G.res[kb]=Math.min(capOf(),G.res[kb]+Math.round(b2[kb]*(HB.trade||1)));sfx('coin');renderShop()});return}
  for(const k of tab[3]){const d=B[k],lim=limOf(k),n=countOf(k),c=costOf(k),lock=lim<=0,full=n>=lim;
   let st='';if(STY[k]){st='<div class="sty">'+STY[k].map((v,i)=>{const tl=typeof v[2]==='number'&&v[2]>(G.hall.lvl||1);return '<button data-k="'+k+'" data-s="'+i+'" class="'+(styOf(k)===i?'on':'')+(tl?' lk':'')+'" title="'+v[1]+'">'+(typeof v[2]==='string'?'<i style="background:'+v[2]+'"></i>':'')+v[0]+(tl?' 🔒':'')+'</button>'}).join('')+'</div>'}
   const sv=STY[k]?STY[k][styOf(k)]:null;
-  h+='<div class="scard'+(lock||full?' lock':'')+(canPay(c)?'':' poor')+'" data-b="'+k+'"><span class="cnt">'+n+'/'+lim+'</span>'+(thumbs[k]?'<img alt="" src="'+thumbs[k]+'">':'<span style="font-size:48px">'+d.ic+'</span>')+'<div class="nm">'+(sv&&typeof sv[2]==='number'?sv[0]:d.n)+'</div><div class="inf">'+(sv?sv[1]+' · ':'')+(d.info||'')+'</div>'+st+'<div class="cost">'+costHtml(c,true)+'</div>'+(lock?'<div class="lk">🔒 Salão nível '+((LIM[k]||[]).findIndex(v=>v>0)+1)+'</div>':full?'<div class="lk">Limite — melhore o Salão</div>':'')+'</div>'}
+  h+='<div class="scard'+(lock||full?' lock':'')+(canPay(c)?'':' poor')+'" data-b="'+k+'">'+(NK[k]?'<span class="new">NOVO</span>':'')+'<span class="cnt">'+n+'/'+lim+'</span>'+(thumbs[k]?'<img alt="" src="'+thumbs[k]+'">':'<span style="font-size:48px">'+d.ic+'</span>')+'<div class="nm">'+(sv&&typeof sv[2]==='number'?sv[0]:d.n)+'</div><div class="inf">'+(sv?sv[1]+' · ':'')+(d.info||'')+'</div>'+st+'<div class="cost">'+costHtml(c,true)+'</div>'+(lock?'<div class="lk">🔒 Salão nível '+((LIM[k]||[]).findIndex(v=>v>0)+1)+'</div>':full?'<div class="lk">Limite — melhore o Salão</div>':'')+'</div>'}
  if(shopTab==='farm'){const sd=G.seeds||{},nf=countOf('field'),lf=limOf('field');
   h+='</div><div class="shd">🌱 Sementes · plantações '+nf+'/'+lf+'</div><div class="sgrid">';
   for(const k of SEED_K){const S=SEEDS[k],n=sd[k]|0;
@@ -2832,7 +2868,7 @@ function renderShop(){$('shopTabs').innerHTML=SHOP.map(t=>'<div class="tab'+(t[0
  const plant=k=>{if(countOf('field')>=limOf('field')){sfx('err');toast('Limite de plantações — melhore o Salão');return}G.seeds=G.seeds||{};if((G.seeds[k]|0)<=0&&!buySeed(k,1))return;
   G.seedSel=k;G.sel='field';G.buildOpen=true;G.barHid=true;G.padLast=null;document.body.classList.remove('building');setBB(true);closeShop();updChip();sfx('coin');toast('Ande até o lugar e toque em Colocar · cada canteiro usa 1 semente',3000)};
  $('shopBody').querySelectorAll('[data-sp]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();plant(e.dataset.sp)});
- $('shopTabs').querySelectorAll('.tab').forEach(e=>e.onclick=()=>{shopTab=e.dataset.t;renderShop();sfx('click')});
+ bind();
  $('shopBody').querySelectorAll('.sty button').forEach(e=>e.onclick=ev=>{ev.stopPropagation();const k=e.dataset.k,i=+e.dataset.s,v=STY[k][i];if(typeof v[2]==='number'&&v[2]>(G.hall.lvl||1)){toast('Precisa do Salão nível '+v[2]);sfx('err');return}(G.sty=G.sty||{})[k]=i;renderShop();sfx('click')});
  $('shopBody').querySelectorAll('.scard').forEach(e=>e.onclick=()=>{if(e.dataset.land){buyLand();return}if(e.dataset.seed){plant(e.dataset.seed);return}const k=e.dataset.b;if(e.classList.contains('lock')){sfx('err');toast(limOf(k)?'Limite atingido — melhore o Salão':'Melhore o Salão para liberar');return}
   G.sel=k;G.buildOpen=true;G.barHid=true;G.padLast=null;document.body.classList.remove('building');setBB(true);closeShop();updChip();sfx('coin');
@@ -2936,7 +2972,7 @@ const TUT=[
  ['Mover','Arraste o dedo na metade esquerda da tela (ou use WASD) para andar com Wulfgar.',()=>dist(G.P,{x:HX,y:HY+80})>50],
  ['Construir','Toque em Loja, escolha o Lenhador (aba Economia) e toque em Colocar.',()=>G.blds.some(b=>b.kind==='lumber')],
  ['Defender','Construa uma Torre perto do Salão para atirar nos inimigos.',()=>G.blds.some(b=>b.kind==='tower')],
- ['A vila','Construa uma Casa (moradores e ouro) e uma Fazenda (comida para o jantar do povo).',()=>G.blds.some(b=>b.kind==='house')&&G.blds.some(b=>b.kind==='mill')],
+ ['A vila','Construa uma Casa (moradores e ouro) e um Moinho (comida para o jantar do povo).',()=>G.blds.some(b=>b.kind==='house')&&G.blds.some(b=>b.kind==='mill')],
  ['Exército','Na aba Exército da Loja, construa um Quartel ou o Cercado dos Arqueiros. Depois toque em ⚑ Guerra para dar ordens.',()=>G.blds.some(b=>b.kind==='barracks'||b.kind==='range')],
  ['Melhorar','Chegue perto de uma construção e toque no botão verde para melhorá-la.',()=>G.tutNear],
  ['A noite chega','Toque em avançar (⏩) para chamar a noite, ou espere o sol se pôr.',()=>G.phase==='night'],
@@ -3007,7 +3043,7 @@ function income(){const pm=1+save.bonus.prod,o={wood:0,food:0,gold:0,stone:0,iro
  for(const b of G.blds){const m=PROD[b.lvl-1]*pm*(b.prot?PROT_P:1);
   const ef=eff(b);if(b.kind==='quarry')o.stone+=.8*m*ef;else if(b.kind==='mine')o.iron+=.5*m*ef;else if(b.kind==='house')o.gold+=.7*m*ef*HB.gold;else if(b.kind==='lumber')o.wood+=1.1*m*staffOf(b)*HB.wood;else if(b.kind==='mill')o.food+=1.1*m*ef*HB.food;else if(b.kind==='pen'&&done(b))penInc(b,o,(1+save.bonus.prod)*(b.prot?PROT_P:1)*(.5+.5*staffOf(b))*(1+.15*(b.lvl-1)));
   else if(b.kind==='hall'){o.wood+=.8*m;o.food+=.3*m;o.gold+=.25*m;o.stone+=.2*m}}return o}
-function updateHud(){if(G.pvp)pvpHud();hudLayout();try{infoHud()}catch(e){}
+function updateHud(){if(G.pvp)pvpHud();hudLayout();{const wb=$('btnWar');if(wb){const hv=!G.pvp&&!G.allies.length&&!G.blds.some(b=>(b.kind==='barracks'||b.kind==='range')&&!b.dead);if(wb.classList.contains('hide')!==hv)wb.classList.toggle('hide',hv)}}try{infoHud()}catch(e){}
  const r=G.res,cap=capOf(),inc=income();
  for(const [k,id,cid] of[['wood','rWood','cWood'],['food','rFood','cFood'],['gold','rGold','cGold'],['stone','rStone','cStone'],['iron','rIron','cIron']]){
   const full=r[k]>=cap-.5;setTxt(id,Math.floor(r[k]));setTxt(id+'R',full?'CHEIO':inc[k]>.05?'+'+inc[k].toFixed(1)+'/s':'');$(cid).classList.toggle('full',full);const fe=$('f'+id.slice(1));if(fe)fe.style.width=Math.min(100,r[k]/cap*100)+'%'}
@@ -3086,7 +3122,7 @@ function update(dt){
    if(help){b.hmT=(b.hmT||0)-dt;if(b.hmT<=0){b.hmT=.45;burst(b.x,b.y,4,C.wood,60,14);sfx('build')}}
    if(b.bt>0){const k=Math.min(b.bt,st);b.bt-=k;b.hp=Math.min(b.maxhp,b.hp+b.maxhp*.8*k/b.btM);
     if(b.bt<=0){b.bt=0;if(b.maxhp-b.hp<2)b.hp=b.maxhp;b.born=G.t;burst(b.x,b.y-8,12,'#E8C86A',90);if(b.kind!=='wall'){floatText(b.x,b.y-30,B[b.kind].n+' pronta!','#E8C86A');sfx('up')}G.navDirty=true}else continue}
-   else{b.ut-=st;if(b.ut<=0){b.ut=0;b.lvl++;const old=b.maxhp;b.maxhp=maxHp(b);b.hp+=b.maxhp-old;b.born=G.t;sfx('up');burst(b.x,b.y-10,16,'#E8C86A');floatText(b.x,b.y-30,'Nível '+b.lvl+'!','#E8C86A');G.navDirty=true;G.ctxKey=''}}
+   else{b.ut-=st;if(b.ut<=0){b.ut=0;b.lvl++;const old=b.maxhp;b.maxhp=maxHp(b);b.hp+=b.maxhp-old;b.born=G.t;sfx('up');burst(b.x,b.y-10,16,'#E8C86A');floatText(b.x,b.y-30,'Nível '+b.lvl+'!','#E8C86A');G.navDirty=true;G.ctxKey='';if(b.kind==='hall'&&!G.pvp)setTimeout(()=>{if(G&&!G.over)hallUnlock(b.lvl)},600)}}
   }
   if(b.kind==='tower'){
    const rg=150*[1,1.15,1.3][b.lvl-1]*(1+save.bonus.range)*(HB.rng||1)*WXR;
