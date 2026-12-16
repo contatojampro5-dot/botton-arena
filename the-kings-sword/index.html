@@ -488,6 +488,43 @@ body.hudx #hud #res2{display:flex}
 @media (orientation:landscape) and (max-height:560px){#hud .pav{width:42px;height:42px}#hud #hl{width:168px}#hud .hcol{gap:4px}
  #hud #hr{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 200px)}#hud #res{flex-direction:row;gap:12px;width:100%;justify-content:flex-end}
  #hud .rp{width:92px}#hud .rp small{display:none}#hud #vill{width:auto}}
+
+/* relatório: a barra de recurso (.rf) do HUD vazava para o rodapé do relatório */
+#hud #report .rf{position:static;left:auto;right:auto;top:auto;bottom:auto;border-radius:0;overflow:visible;background:none;margin-top:8px;font-size:10.5px;font-weight:700;color:#5e412c;text-align:center;border-top:1px dashed rgba(94,65,44,.4);padding-top:5px}
+#hud #report .rh{line-height:1.15;margin-bottom:2px}
+/* ===== HUD compacto: tudo num botão que abre o painel ===== */
+#infoBtn{display:none}
+body.hudc #hud #infoBtn{display:flex;align-items:center;gap:7px;pointer-events:auto;cursor:pointer;font:inherit;padding:3px 10px 3px 3px;border-radius:24px;background:linear-gradient(180deg,rgba(48,35,23,.92),rgba(24,17,11,.92));border:1.5px solid #c9a24a;box-shadow:inset 0 1px 0 rgba(255,230,160,.25),0 3px 8px rgba(0,0,0,.45);color:#f6e7bd;touch-action:manipulation}
+#infoBtn .ia{position:relative;width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#a8794a,#4a321f 70%);border:2px solid #e3c26a}
+#infoBtn .ia svg{width:22px;height:22px;color:#f6e7bd}
+#infoBtn .ia b{position:absolute;right:-5px;bottom:-4px;min-width:17px;height:17px;padding:0 2px;border-radius:9px;background:linear-gradient(#ffe48a,#c9971f);border:1.5px solid #3a2814;color:#3a2814;font:900 10px/14px 'Trebuchet MS',sans-serif;text-align:center}
+#infoBtn .it{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;min-width:66px}
+#infoBtn .it b{font-family:Cinzel,serif;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+#infoBtn .it small{font:800 11px 'Trebuchet MS',sans-serif;color:#ffe08a;font-variant-numeric:tabular-nums}
+#infoBtn .ib{display:flex;flex-direction:column;gap:3px;width:46px}
+#infoBtn .ib span{display:block;height:5px;border-radius:3px;background:rgba(0,0,0,.55);overflow:hidden}#infoBtn .ib i{display:block;height:100%;width:100%}
+#infoBtn #iHp{background:linear-gradient(#9be06a,#3f8a2c)}#infoBtn #iHall{background:linear-gradient(#ff7a5a,#b8321e)}
+#infoBtn .ich{font-size:16px;color:#E8C86A;transition:transform .2s}
+#infoBtn .dot{position:absolute;left:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#e0442f;border:1.5px solid #fff;display:none}
+#infoBtn.warn .dot{display:block;animation:rpw 1s infinite alternate}
+#infoBtn.night{background:linear-gradient(180deg,rgba(32,38,70,.94),rgba(14,16,34,.94));border-color:#8fa0d8}
+body.infoOpen #infoBtn .ich{transform:rotate(180deg)}
+body.hudc #hud #prof,body.hudc #hud #clock,body.hudc #hud #hallBox,body.hudc #hud #res,body.hudc #hud #vill{display:none}
+#infoPan{display:none}
+body.hudc.infoOpen #hud #infoPan{display:block;position:absolute;left:var(--sl);top:calc(var(--st) + 52px);z-index:40;pointer-events:auto;width:min(340px,calc(100vw - var(--sl) - var(--sr) - 8px));max-height:calc(100% - var(--st) - 62px);overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(40,29,19,.96),rgba(20,14,9,.96));border:1.5px solid #c9a24a;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#f6e7bd;animation:ipIn .18s ease-out}
+@keyframes ipIn{from{opacity:0;transform:translateY(-6px)}}
+#infoPan .iph{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+#infoPan .iph b{font-family:Cinzel,serif;font-weight:900;letter-spacing:1.5px;font-size:13px;color:#f0d27a;text-transform:uppercase}
+#infoPan .iph button{width:30px;height:30px;border-radius:50%;border:1.5px solid #c9a24a;background:rgba(0,0,0,.35);color:#f6e7bd;font-size:15px;cursor:pointer}
+#infoPan .ipg{display:grid;grid-template-columns:1fr;gap:8px}
+#infoPan .ips h4{margin:0 0 4px;font:800 9.5px 'Trebuchet MS',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#cdb98a;border-bottom:1px solid rgba(201,162,74,.3);padding-bottom:2px}
+body.hudc #hud #infoPan #prof,body.hudc #hud #infoPan #clock,body.hudc #hud #infoPan #hallBox,body.hudc #hud #infoPan #vill{display:flex}
+body.hudc #hud #infoPan #res{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;padding:4px 10px 2px 0;align-items:stretch}
+#hud #infoPan .rp{width:auto;margin-right:0}
+#hud #infoPan #vill{width:auto;margin:0 0 5px}
+#hud #infoPan #res2{display:flex;position:static;width:auto;margin:0;background:rgba(0,0,0,.25);box-shadow:none}
+#hud #infoPan #prof{pointer-events:none}
+@media (orientation:landscape) and (max-height:560px){#infoPan .ipg{grid-template-columns:1fr 1fr;column-gap:14px}body.hudc.infoOpen #hud #infoPan{width:min(600px,calc(100vw - var(--sl) - var(--sr) - 200px))}}
 </style>
 </head>
 <body>
@@ -723,7 +760,7 @@ async function cloudInit(){const net=await pvpNet();if(!net)return;try{const d=a
   else{CLOUD.last='';}
   CLOUD.ready=true;if(!CLOUD.pending)cloudPush()}catch(e){if(++CLOUD.tries<4)setTimeout(cloudInit,8000)}}
 const CFGKEY='reinoDePapel_cfg';
-const cfg={master:.8,music:.7,sfx:1,quality:('ontouchstart' in window)?1:2,shadows:true,post:true,tilt:true,btn:1,lefty:false,joyfixed:false,cam:1,mini:true,dmg:true,tut:true,diff:1,tac:0,hudx:false};
+const cfg={master:.8,music:.7,sfx:1,quality:('ontouchstart' in window)?1:2,shadows:true,post:true,tilt:true,btn:1,lefty:false,joyfixed:false,cam:1,mini:true,dmg:true,tut:true,diff:1,tac:0,hudx:false,hudc:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFGKEY))||{})}catch(e){}
 let dprCap=[1,1.5,2][cfg.quality]||2;
 function setCfg(k,v){cfg[k]=v;if(k==='tut'&&v){save.tut=0;persist()}try{localStorage.setItem(CFGKEY,JSON.stringify(cfg))}catch(e){}
@@ -2320,7 +2357,7 @@ const SCR=['raidBox','dayScr','pvpScr','mapScreen','settings','how','pause','end
 function go(fn){const f=$('fade');f.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>f.classList.remove('on'),60)},230)}
 function openScr(id){$(id).classList.remove('hide')}
 function closeScr(id){$(id).classList.add('hide')}
-function showMenu(){document.body.classList.remove('pvp');$('pvpHud').classList.add('hide');$('pvpBar').classList.add('hide');
+function showMenu(){document.body.classList.remove('pvp','infoOpen');$('pvpHud').classList.add('hide');$('pvpBar').classList.add('hide');
  state='menu';G=null;$('hud').classList.add('hide');SCR.forEach(closeScr);$('menu').classList.remove('hide');if(CLOUD.pending)cloudApply(CLOUD.pending);buildMenu();dailyLogin();dayHint();
  setTimeout(()=>{if(state==='menu')raidNotify()},1800);
  if(!world)buildWorld(MAPS[0]);
@@ -2367,7 +2404,7 @@ const SETDEF={
  game:{n:'Jogo',ic:'hall',rows:[
   {t:'seg',k:'diff',l:'Dificuldade',d:'Muda a quantidade e a força dos inimigos',o:['Fácil','Normal','Difícil']},
   {t:'seg',k:'cam',l:'Distância da câmera',d:'Também dá para dar zoom com pinça ou roda do mouse',o:['Perto','Normal','Longe']},
-  {t:'sw',k:'mini',l:'Minimapa'},{t:'sw',k:'dmg',l:'Números de dano'},{t:'sw',k:'voice',l:'Narração por voz',d:'Lê em voz alta as cenas da história'},{t:'sw',k:'tut',l:'Dicas do tutorial',d:'Passo a passo durante a partida'},{t:'danger'}]}
+  {t:'sw',k:'hudc',l:'HUD compacto',d:'Herói, tempo, salão, recursos e povo ficam num botão só (toque para abrir)'},{t:'sw',k:'mini',l:'Minimapa'},{t:'sw',k:'dmg',l:'Números de dano'},{t:'sw',k:'voice',l:'Narração por voz',d:'Lê em voz alta as cenas da história'},{t:'sw',k:'tut',l:'Dicas do tutorial',d:'Passo a passo durante a partida'},{t:'danger'}]}
 };
 let setTab='audio';
 function renderSettings(){
@@ -2678,7 +2715,7 @@ function income(){const pm=1+save.bonus.prod,o={wood:0,food:0,gold:0,stone:0,iro
  for(const b of G.blds){const m=PROD[b.lvl-1]*pm*(b.prot?PROT_P:1);
   const ef=eff(b);if(b.kind==='quarry')o.stone+=.8*m*ef;else if(b.kind==='mine')o.iron+=.5*m*ef;else if(b.kind==='house')o.gold+=.7*m*ef*HB.gold;else if(b.kind==='lumber')o.wood+=1.1*m*staffOf(b)*HB.wood;else if(b.kind==='mill')o.food+=1.1*m*ef*HB.food;
   else if(b.kind==='hall'){o.wood+=.8*m;o.food+=.3*m;o.gold+=.25*m;o.stone+=.2*m}}return o}
-function updateHud(){if(G.pvp)pvpHud();hudLayout();
+function updateHud(){if(G.pvp)pvpHud();hudLayout();try{infoHud()}catch(e){}
  const r=G.res,cap=capOf(),inc=income();
  for(const [k,id,cid] of[['wood','rWood','cWood'],['food','rFood','cFood'],['gold','rGold','cGold'],['stone','rStone','cStone'],['iron','rIron','cIron']]){
   const full=r[k]>=cap-.5;setTxt(id,Math.floor(r[k]));setTxt(id+'R',full?'CHEIO':inc[k]>.05?'+'+inc[k].toFixed(1)+'/s':'');$(cid).classList.toggle('full',full);const fe=$('f'+id.slice(1));if(fe)fe.style.width=Math.min(100,r[k]/cap*100)+'%'}
@@ -3330,8 +3367,29 @@ function syncWorld(dt){
 }
 let miniX=12,miniY=98;function buildTac(){const t=$('tac');if(t.children.length)return;TAC.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[1];b.title=a[0];b.setAttribute('aria-label',a[0]);b.onclick=()=>{if(G&&state==='play')setTac(i,true)};t.appendChild(b)});const w=document.createElement('button');w.textContent='⚑';w.className='war';w.title='Sala de Guerra';w.onclick=()=>{if(G&&state==='play')openWar()};t.appendChild(w)}
 function setTac(n,toastIt){buildTac();Array.from($('tac').children).forEach((b,i)=>b.classList.toggle('on',i===n&&!b.classList.contains('war')));cfg.tac=n;try{localStorage.setItem('reinoDePapel_cfg',JSON.stringify(cfg))}catch(e){}if(toastIt){toast(TAC[n][1]+' '+TAC[n][0]+' — '+TAC[n][2],3200);sfx('up')}}
+// ===== HUD compacto: um botão no canto abre o painel com todas as informações =====
+const IH={built:false,on:null,home:[]};
+function buildInfoHud(){if(IH.built)return;IH.built=true;const hl=$('hl'),hud=$('hud');
+ const b=document.createElement('button');b.id='infoBtn';b.setAttribute('aria-label','Informações');
+ b.innerHTML='<span class="ia"><svg class="ic"><use href="#i-hero"/></svg><b id="iLv">1</b><i class="dot"></i></span><span class="it"><b id="iDay">Dia 1</b><small id="iTime">0:00</small></span><span class="ib"><span><i id="iHp"></i></span><span><i id="iHall"></i></span></span><span class="ich">▾</span>';
+ hl.insertBefore(b,hl.firstChild);
+ const p=document.createElement('div');p.id='infoPan';p.innerHTML='<div class="iph"><b>Seu reino</b><button id="ipX" aria-label="Fechar">✕</button></div><div class="ipg"><div class="ips" id="ipHero"><h4>Herói</h4></div><div class="ips" id="ipTime"><h4>Tempo e salão</h4></div><div class="ips" id="ipRes"><h4>Recursos</h4></div><div class="ips" id="ipPov"><h4>Povo e exército</h4></div></div>';
+ hud.appendChild(p);
+ for(const id of ['prof','clock','hallBox','res','vill','res2']){const e=$(id);IH.home.push([e,e.parentNode,e.nextSibling])}
+ b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();initAudio();sfx('click');document.body.classList.toggle('infoOpen')};
+ $('ipX').onclick=e=>{e.stopPropagation();document.body.classList.remove('infoOpen')};
+ p.addEventListener('pointerdown',e=>e.stopPropagation())}
+function setHudMode(c){buildInfoHud();if(IH.on===c)return;IH.on=c;document.body.classList.toggle('hudc',c);if(!c)document.body.classList.remove('infoOpen');
+ if(c){const to={prof:'ipHero',clock:'ipTime',hallBox:'ipTime',res:'ipRes',vill:'ipPov',res2:'ipPov'};for(const [e] of IH.home)$(to[e.id]).appendChild(e)}
+ else for(const [e,par,nx] of IH.home.slice().reverse())par.insertBefore(e,nx&&nx.parentNode===par?nx:null)}
+let ihLast='';
+function infoHud(){if(!IH.on)return;const P=G.P,hp=Math.max(0,P.hp/P.maxhp),hh=Math.max(0,G.hall.hp/G.hall.maxhp);
+ const day=$('phase').textContent+' '+($('wxIc').textContent||''),tm=$('timeTxt').textContent,lv=$('plv').textContent,night=G.phase==='night';
+ const warn=hp<.35||hh<.4||!!document.querySelector('#hud .rp.warn,#hud #vill.alert'),k=[day,tm,lv,Math.round(hp*50),Math.round(hh*50),warn,night].join('|');if(k===ihLast)return;ihLast=k;
+ setTxt('iDay',day.trim());setTxt('iTime',tm);setTxt('iLv',lv);$('iHp').style.width=Math.round(hp*100)+'%';$('iHall').style.width=Math.round(hh*100)+'%';
+ const b=$('infoBtn');b.classList.toggle('warn',warn);b.classList.toggle('night',night)}
 function calcMini(){
- document.body.classList.toggle('hudx',!!cfg.hudx);
+ document.body.classList.toggle('hudx',!!cfg.hudx);setHudMode(cfg.hudc!==false);
  const hl=$('hl');if(!hl)return;const rc=hl.getBoundingClientRect();
  miniX=Math.round(rc.left)||12;miniY=Math.round(rc.bottom+9);document.documentElement.style.setProperty('--my',miniY+'px')}
 addEventListener('resize',()=>setTimeout(calcMini,60));addEventListener('orientationchange',()=>setTimeout(calcMini,300));
