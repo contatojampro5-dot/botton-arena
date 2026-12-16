@@ -163,18 +163,19 @@ body.lefty #buildbar{left:calc(var(--sl) + 4px + 98px*var(--bs) + 12px + 78px*va
 #heroScr .hsT{display:flex;align-items:center;gap:10px;color:#f6e7bd;font:900 clamp(16px,2.6vw,22px) Cinzel,serif;letter-spacing:3px;text-transform:uppercase}#heroScr .hsT>span{font-size:26px;color:#E8C86A}
 #heroScr .hsT small{display:block;font:700 10px 'Trebuchet MS',sans-serif;letter-spacing:.5px;text-transform:none;color:#c9b58a}
 #heroScr .hsMain{flex:1;min-height:0;display:flex}
-#heroScr .hsStage{position:relative;flex:0 0 42%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 10px 10px;overflow:hidden;touch-action:none;cursor:grab}
+#heroScr .hsStage{position:relative;flex:0 0 42%;display:flex;flex-direction:column;align-items:center;padding:6px 10px 8px;overflow:hidden;touch-action:none;cursor:grab;min-height:0}
+#heroScr .hsView{position:relative;flex:1;min-height:70px;width:100%}
 #heroScr .hsRays{position:absolute;left:50%;top:44%;width:620px;height:620px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(232,200,106,.10) 0 8deg,rgba(232,200,106,0) 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:hsSpin 40s linear infinite;pointer-events:none}
 @keyframes hsSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-#heroScr .hsPed{position:absolute;left:50%;bottom:calc(var(--hsb,128px) - 6px);width:min(250px,70%);height:46px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8a7a5a,#4a3e2c 70%);box-shadow:0 10px 0 #2a2116,0 18px 30px rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.18)}
+#heroScr .hsPed{position:absolute;left:50%;bottom:2px;width:min(240px,72%);height:min(44px,22%);transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#8a7a5a,#4a3e2c 70%);box-shadow:0 8px 0 #2a2116,0 16px 26px rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.18)}
 #heroScr .hsPed i{position:absolute;inset:-16px -26px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,120,.45),rgba(255,214,120,0) 65%)}
-#heroScr #hsImg{position:absolute;left:50%;bottom:calc(var(--hsb,128px) - 22px);height:calc(100% - var(--hsb,128px) + 10px);max-height:360px;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));user-select:none;pointer-events:none}
-#heroScr .hsHint{position:absolute;top:8px;left:0;right:0;text-align:center;font:700 10px 'Trebuchet MS',sans-serif;color:rgba(246,231,189,.55);letter-spacing:1px}
-#heroScr .hsBanner{position:relative;z-index:2;width:min(300px,94%);text-align:center;background:linear-gradient(#a8402f,#7a2e1e);border:2px solid #2a1d12;box-shadow:0 0 0 2px #c9a24a,0 6px 12px rgba(0,0,0,.45);border-radius:6px;padding:4px 8px 5px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+#heroScr #hsImg{position:absolute;left:50%;bottom:5%;height:97%;max-height:340px;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));user-select:none;pointer-events:none}
+#heroScr .hsHint{position:absolute;top:2px;right:4px;font:700 9.5px 'Trebuchet MS',sans-serif;color:rgba(246,231,189,.5);letter-spacing:.5px}
+#heroScr .hsBanner{position:relative;z-index:2;flex:none;margin-top:4px;width:min(300px,94%);text-align:center;background:linear-gradient(#a8402f,#7a2e1e);border:2px solid #2a1d12;box-shadow:0 0 0 2px #c9a24a,0 6px 12px rgba(0,0,0,.45);border-radius:6px;padding:4px 8px 5px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
 #heroScr .hsBanner input{width:100%;box-sizing:border-box;background:transparent;border:none;outline:none;text-align:center;color:#fff1c8;font:900 clamp(17px,2.6vw,22px) Cinzel,serif;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.4);padding:0}
 #heroScr .hsBanner input:focus{background:rgba(0,0,0,.18);border-radius:4px}
 #heroScr #hsSub{font:800 10.5px 'Trebuchet MS',sans-serif;color:#f6d98a;letter-spacing:.5px}
-#heroScr .hsStats{position:relative;z-index:2;width:min(300px,94%);display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-top:7px}
+#heroScr .hsStats{position:relative;z-index:2;flex:none;width:min(300px,94%);display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-top:7px}
 #heroScr .st{display:flex;align-items:center;gap:5px;font:800 10px 'Trebuchet MS',sans-serif;color:#f6e7bd}#heroScr .st b{width:58px;flex:none;font-weight:800}
 #heroScr .st .pips{display:flex;gap:2px;flex:1}#heroScr .st .pips i{flex:1;height:7px;border-radius:2px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(0,0,0,.3)}#heroScr .st .pips i.on{background:linear-gradient(#f9e39a,#d39a2c)}#heroScr .st .pips i.up{background:linear-gradient(#b8e08a,#5f9a3c)}
 #heroScr .hsPanel{flex:1;min-width:0;display:flex;flex-direction:column;background:linear-gradient(#f6ecd0,#e8d7ac);border-left:3px solid #2a1d12}
@@ -197,9 +198,15 @@ body.lefty #buildbar{left:calc(var(--sl) + 4px + 98px*var(--bs) + 12px + 78px*va
 #heroScr .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#heroScr .chip{display:flex;flex-direction:column;align-items:center;padding:6px 3px;border-radius:11px;border:2px solid #8a6a44;background:#fbf3dc;cursor:pointer;font:800 10px 'Trebuchet MS',sans-serif;color:#3a2a1c;box-shadow:0 2px 0 #5e412c}#heroScr .chip span{font-size:22px}
 #heroScr .chip.on{background:linear-gradient(#fbe7a0,#e0b04a);border-color:#6b4a1a;box-shadow:0 0 0 2px #6b4a1a}
 #heroScr .hsFoot{display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 12px;background:linear-gradient(#2a1d12,#3a2a1c);border-top:2px solid #c9a24a}
-#heroScr .hsFoot #heroOk{font-size:clamp(13px,2.2vw,17px);padding:10px 22px;min-width:min(300px,55vw);white-space:nowrap}#heroScr .hsFoot #heroRnd{white-space:nowrap}
+#heroScr .hsFoot #heroOk{font-size:clamp(13px,2.2vw,17px);padding:10px 22px;min-width:min(300px,55vw);white-space:nowrap}#heroScr .hsFoot #heroRnd{white-space:nowrap}#heroScr .sh2{display:none}@media (max-width:520px){#heroScr .lg2{display:none}#heroScr .sh2{display:inline}#heroScr .hsFoot #heroRnd{flex:0 0 auto}}
 @media (orientation:portrait){#heroScr .hsc{height:min(880px,96vh)}#heroScr .hsMain{flex-direction:column}#heroScr .hsStage{flex:0 0 43%}#heroScr .hsPanel{border-left:none;border-top:3px solid #2a1d12}#heroScr .tiles.o5{grid-template-columns:repeat(3,1fr)}#heroScr .hsFoot #heroOk{min-width:0;flex:1}#heroScr .hsRays{width:520px;height:520px}}
-@media (max-height:430px){#heroScr .hsT small{display:none}#heroScr .hsTop{padding:4px 10px}#heroScr .hsFoot{padding:5px 10px}#heroScr .hsFoot .btn{padding:7px 16px}#heroScr .hsStage{--hsb:112px}#heroScr .st{font-size:9px}}
+@media (max-height:430px){#heroScr .hsc{height:96vh}#heroScr .hsT small{display:none}#heroScr .hsTop{padding:3px 10px}#heroScr .hsT{font-size:15px}#heroScr .hsT>span{font-size:18px}#heroScr .hsTop .rb{width:30px;height:30px}
+ #heroScr .hsFoot{padding:4px 10px}#heroScr .hsFoot .btn,#heroScr .hsFoot #heroOk{padding:5px 14px;font-size:13px}
+ #heroScr .hsBanner{padding:2px 8px 3px}#heroScr .hsBanner input{font-size:15px}#heroScr #hsSub{font-size:9px}
+ #heroScr .hsStats{margin-top:4px;gap:1px 10px}#heroScr .st{font-size:8.5px}#heroScr .st b{width:50px}#heroScr .st .pips i{height:5px}
+ #heroScr .htab{padding:5px 4px 4px;font-size:11px}#heroScr .htab span{font-size:13px}#heroScr .hsTabs{padding:4px 6px 0}#heroScr .hsBody{padding:7px 9px 9px}
+ #heroScr .tl{padding:5px 3px 4px}#heroScr .tl .e{font-size:21px}#heroScr .det{margin-top:7px;padding:6px 10px}#heroScr .det h4{font-size:13px}#heroScr .det li{font-size:10.5px}#heroScr .hsHint{display:none}
+ #heroScr .sw{width:28px;height:28px}#heroScr .chip span{font-size:18px}}
 .mb small{display:block;font-size:10px;letter-spacing:.5px;text-transform:none;opacity:.85;font-family:'Trebuchet MS',sans-serif;font-weight:700}.mb.hide{display:none}
 #war .tmap{display:block;width:100%;height:auto;border-radius:10px;background:radial-gradient(ellipse at 50% 60%,#9fb46e,#7c9353);border:2px solid #5e412c;box-shadow:inset 0 0 18px rgba(40,30,10,.35)}
 #war .troops{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px;justify-content:center}
@@ -708,12 +715,12 @@ body.editing #menu,body.editing #hud{display:none!important}
 <div id="heroScr" class="scr hide"><div class="hsc">
   <div class="hsTop"><div class="hsT"><span>⚜</span><div>Seu Thegn<small>o presente do rei, a sua origem e o seu visual</small></div></div><button class="rb wd" id="heroX" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="hsMain">
-   <div class="hsStage" id="hsStage"><div class="hsRays"></div><div class="hsPed"><i></i></div><img id="hsImg" alt="" draggable="false"><div class="hsHint">⟲ arraste para girar</div>
+   <div class="hsStage" id="hsStage"><div class="hsRays"></div><div class="hsView"><div class="hsPed"><i></i></div><img id="hsImg" alt="" draggable="false"><div class="hsHint">⟲ arraste</div></div>
     <div class="hsBanner"><input id="heroName" maxlength="16" aria-label="Nome do herói" spellcheck="false"><div id="hsSub"></div></div>
     <div class="hsStats" id="hsStats"></div></div>
    <div class="hsPanel"><div class="hsTabs" id="hsTabs"><button class="htab on" data-t="cls"><span>👑</span>Presente</button><button class="htab" data-t="ori"><span>🏴</span>Origem</button><button class="htab" data-t="look"><span>🎨</span>Visual</button></div><div class="hsBody" id="heroBody"></div></div>
   </div>
-  <div class="hsFoot"><button class="btn wood" id="heroRnd">🎲 Sortear visual</button><button class="btn" id="heroOk">⚔ Pronto para a batalha</button></div>
+  <div class="hsFoot"><button class="btn wood" id="heroRnd">🎲 <span class="lg2">Sortear visual</span><span class="sh2">Sortear</span></button><button class="btn" id="heroOk">⚔ <span class="lg2">Pronto para a batalha</span><span class="sh2">Pronto!</span></button></div>
 </div></div>
 
 <div id="shop" class="scr hide"><div class="sheet">
@@ -2832,7 +2839,7 @@ let heroEd=null,heroAfter=null,heroPrevT=0;
 const HSTAT={guerreiro:[5,3,1,4],ferreiro:[2,5,3,2],administrador:[1,2,5,2],arqueiro:[4,3,2,4],fazendeiro:[1,2,5,3],comerciante:[2,2,4,3]};
 const HSTO={saxao:[0,0,1,0],nordico:[0,1,0,0],franco:[0,1,0,0],escoces:[1,0,0,0],gales:[0,0,0,1]};
 const OBJ_IC={hammer:'⚒️',sword:'🗡️',spear:'🔱',axe:'🪓',tunica:'👕',malha:'🛡️',nobre:'👑',peles:'🐺'};
-let hsFr=[],hsI=0,hsTab='cls',hsDrag=null,hsTm=0,hsKey='';
+let HS_FRONT=-Math.PI/2+.45,hsFr=[],hsI=0,hsT0=0,hsTab='cls',hsDrag=null,hsFree=0,hsTmF=0,hsTm=0,hsKey='';
 // gira o herói: 16 fotos do modelo 3D (uma vez por mudança), trocadas em sequência
 function heroFrames(){if(!renderer)return [];const k=JSON.stringify(lookSpec(heroEd));if(k===hsKey&&hsFr.length)return hsFr;hsKey=k;const out=[];try{const S=260,N=16,ts=new THREE.Scene();ts.add(new THREE.HemisphereLight(0xfff4e0,0x3a3020,.6));ts.add(new THREE.AmbientLight(0xffffff,.14));
   const dl=new THREE.DirectionalLight(0xfff1d6,.95);dl.position.set(-50,90,90);ts.add(dl);const rl=new THREE.DirectionalLight(0xffd27a,.45);rl.position.set(70,40,-60);ts.add(rl);
@@ -2842,12 +2849,12 @@ function heroFrames(){if(!renderer)return [];const k=JSON.stringify(lookSpec(her
   const dd=Math.max(sz.y,sz.x*.8,sz.z*.8)*.53/Math.tan(12*Math.PI/180);tc.position.set(c.x,c.y+dd*.2,c.z+dd);tc.lookAt(c.x,c.y-sz.y*.04,c.z);
   const oc=new THREE.Color();renderer.getClearColor(oc);const oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);
   const px=new Uint8Array(S*S*4),c2=document.createElement('canvas');c2.width=c2.height=S;const x2=c2.getContext('2d');
-  for(let f=0;f<N;f++){g.rotation.y=.5+f/N*Math.PI*2;renderer.setRenderTarget(trt);renderer.clear();renderer.render(ts,tc);renderer.readRenderTargetPixels(trt,0,0,S,S,px);
+  for(let f=0;f<N;f++){g.rotation.y=HS_FRONT+f/N*Math.PI*2;renderer.setRenderTarget(trt);renderer.clear();renderer.render(ts,tc);renderer.readRenderTargetPixels(trt,0,0,S,S,px);
    const im=x2.createImageData(S,S);for(let y=0;y<S;y++)im.data.set(px.subarray((S-1-y)*S*4,(S-y)*S*4),y*S*4);x2.putImageData(im,0,0);out.push(c2.toDataURL())}
   renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);trt.dispose();freeObj(g)}catch(e){renderer.setRenderTarget(null)}hsFr=out;return out}
 function heroPortrait(){const f=heroFrames();return f[0]||''}
 function hsShow(){const im=$('hsImg');if(im&&hsFr.length)im.src=hsFr[((hsI%hsFr.length)+hsFr.length)%hsFr.length]}
-function hsLoop(){clearInterval(hsTm);hsTm=setInterval(()=>{if($('heroScr').classList.contains('hide')){clearInterval(hsTm);return}if(!hsDrag){hsI++;hsShow()}},150)}
+function hsLoop(){clearInterval(hsTm);hsT0=performance.now();hsTm=setInterval(()=>{if($('heroScr').classList.contains('hide')){clearInterval(hsTm);return}if(!hsDrag&&!hsFree){hsI=Math.round(Math.sin((performance.now()-hsT0)/1100)*2.4);hsShow()}},120)}
 function openHero(after){heroEd=heroP();heroAfter=after||null;hsTab='cls';hsI=0;renderHero();openScr('heroScr');hsLoop()}
 function hsTop(){const h=heroEd,C2=HCLS[h.cls],O=HORI[h.ori];hsFr=heroFrames();hsShow();
  const nm=$('heroName');if(document.activeElement!==nm)nm.value=h.name;$('hsSub').textContent=C2.ic+' '+C2.n+'  ·  '+O.f+' '+O.n;
@@ -2874,8 +2881,8 @@ function renderHero(){const h=heroEd,b=$('heroBody');hsTop();
  document.querySelectorAll('#hsTabs .htab').forEach(t=>t.onclick=()=>{hsTab=t.dataset.t;sfx('click');renderHero();$('heroBody').scrollTop=0});
  $('heroRnd').onclick=()=>{if(!heroEd)return;const r=a=>a[Math.floor(Math.random()*a.length)];const h=heroEd;h.col=r(HLOOK.col);h.cape=r(HLOOK.cape);h.beard=r(HLOOK.beard);h.helm=r(HLOOK.helm);h.weapon=r(HLOOK.weapon)[0];h.outfit=r(HLOOK.outfit)[0];sfx('coin');renderHero()};
  const stg=$('hsStage');stg.addEventListener('pointerdown',e=>{if(e.target.closest('.hsBanner'))return;hsDrag={x:e.clientX,i:hsI};try{stg.setPointerCapture(e.pointerId)}catch(_){}});
- stg.addEventListener('pointermove',e=>{if(!hsDrag)return;hsI=hsDrag.i-Math.round((e.clientX-hsDrag.x)/18);hsShow()});
- const up=()=>{hsDrag=null};stg.addEventListener('pointerup',up);stg.addEventListener('pointercancel',up)}
+ stg.addEventListener('pointermove',e=>{if(!hsDrag)return;hsFree=1;hsI=hsDrag.i-Math.round((e.clientX-hsDrag.x)/18);hsShow()});
+ const up=()=>{hsDrag=null;clearTimeout(hsTmF);hsTmF=setTimeout(()=>{if(!hsDrag){hsFree=0;hsT0=performance.now()}},2500)};stg.addEventListener('pointerup',up);stg.addEventListener('pointercancel',up)}
 function heroDone(){const nm=$('heroName');if(nm)heroEd.name=(nm.value.trim()||'Wulfgar').slice(0,16);save.hero=heroEd;persist();closeScr('heroScr');menuHero();sfx('up');const f=heroAfter;heroAfter=null;if(f)f()}
 function menuHero(){const h=heroP(),T=(id,v)=>{$(id).textContent=v};T('mHeroT',h.name+' · '+HCLS[h.cls].n+' · '+HORI[h.ori].n);const r=save.run;$('mCont').classList.toggle('hide',!r);if(r)T('mContT',MAPS[r.mi].name+' · '+(MAPS[r.mi].endless?'noite '+r.night:'noite '+r.night+' de '+MAPS[r.mi].nights))}
 $('heroOk').onclick=heroDone;{const ei=$('edIn');ei.addEventListener('pointerdown',e=>{try{ei.setPointerCapture(e.pointerId)}catch(_){}edDown(e)});ei.addEventListener('pointermove',e=>{if(ED.on){ED.hov=edPt(e)}edMove(e)});ei.addEventListener('pointerup',edUp);ei.addEventListener('pointercancel',edUp);
