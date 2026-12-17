@@ -16,6 +16,7 @@ Abra o `index.html` no navegador (precisa de internet para carregar o Three.js e
 
 ## Versões
 
+- **Construções detalhadas**: texturas de papel pintado (tábua, tronco, pedra, palha, telha, reboco, ferro), telhados em camadas, enxaimel, portas com dobradiças, janelas com postigos, cabeças de dragão, barris, caixas, sacos, lenha, tochas e bandeiras de pano; peças juntadas por material para não pesar.
 - Proporção: bonecos 26% menores e construções 32% mais altas (gente cabe na porta do portão e da casa).
 - Sem neblina; golpes variados (de cima, de lado, estocada, de baixo, escudada, chute), arco puxando a corda, guarda de luta, tranco ao apanhar e queda ao morrer; cada boneco ocupa o próprio espaço (não se amontoam).
 - Personagens realistas de papel: esqueleto com quadril, cintura, peito, ombro, cotovelo, punho, mão com dedos, joelho e bota; corpos magro/médio/forte/gordo; 6 cabelos e 5 barbas (sorteados na tropa e escolhidos no herói); pano com trama e capa/saia que balançam (metal, couro e madeira continuam duros).
