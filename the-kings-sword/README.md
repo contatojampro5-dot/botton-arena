@@ -16,6 +16,7 @@ Abra o `index.html` no navegador (precisa de internet para carregar o Three.js e
 
 ## Versões
 
+- **Evoluções e animais**: cada nível tem visual próprio (nível 1 palha e tronco; nível 2 enxaimel e telha de madeira; nível 3 pedra, ardósia, ouro, chão calçado, lanternas e braseiros; Salão 4/5 com torres e cúpulas); Curral também evolui; animais (galinha, ovelha, porco, vaca) à venda na aba Fazenda da loja.
 - **Construções detalhadas**: texturas de papel pintado (tábua, tronco, pedra, palha, telha, reboco, ferro), telhados em camadas, enxaimel, portas com dobradiças, janelas com postigos, cabeças de dragão, barris, caixas, sacos, lenha, tochas e bandeiras de pano; peças juntadas por material para não pesar.
 - Proporção: bonecos 26% menores e construções 32% mais altas (gente cabe na porta do portão e da casa).
 - Sem neblina; golpes variados (de cima, de lado, estocada, de baixo, escudada, chute), arco puxando a corda, guarda de luta, tranco ao apanhar e queda ao morrer; cada boneco ocupa o próprio espaço (não se amontoam).
