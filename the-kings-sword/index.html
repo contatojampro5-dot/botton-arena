@@ -1453,7 +1453,7 @@ function embMan(s,sp,R,r){const m=mat(sp.embc),x=-r*.235,A=(sy,sz,y,z,rz)=>{cons
   case'dragon':A(R*.25,R*.9,R*.1,0,.3);A(R*.6,R*.2,R*.3,R*.42,.5);A(R*.5,R*.18,-R*.2,-R*.42,.9);A(R*.3,R*.3,R*.42,R*.5);A(R*.4,R*.14,-R*.36,-R*.1,1.3);break}}
 /* ====== bonecos de papel com proporção de gente: esqueleto (quadril, cintura, peito, ombro, cotovelo, punho, mão, joelho, tornozelo),
    tipos de corpo, cabelos e barbas; pano com trama e capa/saia que balançam (metal, couro e madeira continuam duros) ====== */
-const RIG={hipY:1.55,thigh:.73,shin:.7,shX:.33,shY:.92,arm:.5,fore:.46,hs:.54,headY:1.29,chY:.3};
+const CHAR_K=.74,BLD_Y=1.32;const RIG={hipY:1.55,thigh:.73,shin:.7,shX:.33,shY:.92,arm:.5,fore:.46,hs:.54,headY:1.29,chY:.3};
 const RL=(()=>{const E=new THREE.Euler(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),S=new THREE.Vector3();
  return(x,y,z,rx,ry,rz,sx,sy,sz)=>{E.set(rx||0,ry||0,rz||0);Q.setFromEuler(E);return new THREE.Matrix4().compose(V.set(x||0,y||0,z||0),Q,S.set(sx===undefined?1:sx,sy===undefined?1:sy,sz===undefined?1:sz))}})();
 // cabeça antiga (centro 2.32, raio .5) -> cabeça nova; roupa antiga (cinto 1.05) -> tronco novo (no espaço do peito)
@@ -1621,7 +1621,7 @@ function buildMan(o,key){
  const dressG=G();dressG.position.y=.35-1.05*.667-RIG.chY;dressG.scale.set(.68,.667,.67);chest.add(dressG);
  const fancyHelm=sp.helm&&sp.htype&&sp.htype!=='nasal'&&sp.htype!=='none';const P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3();
  for(const p of rc.parts){if(p.log)continue;if(p.hm&&fancyHelm)continue;
-  let m;if(p.t==='shadow'){m=new THREE.Mesh(new THREE.CircleGeometry(1.25,12),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.2/(r*1.05*rc.big);m.scale.setScalar(.95);ch.root.add(m);continue}
+  let m;if(p.t==='shadow'){m=new THREE.Mesh(new THREE.CircleGeometry(1.25,12),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.2/(r*1.05*rc.big*CHAR_K);m.scale.setScalar(.95);ch.root.add(m);continue}
   if(p.t==='eye')m=new THREE.Mesh(ug('box',0),p.c==='#ff4a2a'?new THREE.MeshBasicMaterial({color:0xff4a2a}):DARK);
   else if(p.t==='torus')m=new THREE.Mesh(new THREE.TorusGeometry(.85,.07,4,10,Math.PI),mm(p.c));
   else m=new THREE.Mesh(ug(p.t,p.seg),mm(p.c,p.cl,p.t==='cape'||p.t==='skirt'));
@@ -1637,8 +1637,8 @@ function buildMan(o,key){
  if(sp.shield&&sp.emb&&rc.shBase){const s=G();const b=rc.shBase;b.decompose(P,Q,S);s.position.copy(P);s.quaternion.copy(Q);ch.faL.add(s);embMan(s,sp,b.R,.8)}
  if(sp.fw>=3){const gm=new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.42,depthWrite:false,blending:THREE.AdditiveBlending});for(const c of wp.children.slice()){if(!c.userData.w)continue;const m=new THREE.Mesh(c.geometry,gm);m.position.copy(c.position);m.quaternion.copy(c.quaternion);m.scale.copy(c.scale).multiplyScalar(1.35);wp.add(m)}}
  if(sp.fw>=2&&sp.weapon)wp.add(part('ico',0,0,.06,.06,.06,0,-.07,-.12,{mat:mat('#E8C86A'),noEdge:true}));
- const sc=r*1.05*rc.big;g.scale.setScalar(sc);
- g.userData={ch,rc,mats,h:r*3.3*rc.big*1.05,r,big:rc.big,sc};
+ const sc=r*1.05*rc.big*CHAR_K;g.scale.setScalar(sc);
+ g.userData={ch,rc,mats,h:r*3.3*rc.big*1.05*CHAR_K,r,big:rc.big,sc};
  return g}
 function mkBar(){
  const g=new THREE.Group();
@@ -3505,9 +3505,9 @@ function corpse(o,key){const L=G.corpses||(G.corpses=[]);if(L.length>50)L.shift(
 function sepBodies(){const L=[];if(!G.pvp&&G.P.dead<=0)L.push(G.P);for(const u of G.allies)L.push(u);for(const e of G.foes){const d=ET[e.t];if(e.t==='ship'||d.ship)continue;L.push(e)}for(const w of G.workers)if(w.vis)L.push(w);
  const cs=24,HM=new Map();for(let i=0;i<L.length;i++){const o=L[i],k=((o.x/cs+64)|0)*8192+((o.y/cs+64)|0);let a=HM.get(k);if(!a)HM.set(k,a=[]);a.push(i)}
  const wt=o=>o===G.P?4:(o.r||9)*(o.r||9)*(o.wl||o.post?5:1)*(ET[o.t]&&o.team==='e'&&(ET[o.t].boss||ET[o.t].hero)?4:1);
- for(let i=0;i<L.length;i++){const a=L[i],cx=(a.x/cs+64)|0,cy=(a.y/cs+64)|0,ra=(a.r||9)*.8;
+ for(let i=0;i<L.length;i++){const a=L[i],cx=(a.x/cs+64)|0,cy=(a.y/cs+64)|0,ra=(a.r||9)*.62;
   for(let gx=cx-1;gx<=cx+1;gx++)for(let gy=cy-1;gy<=cy+1;gy++){const q=HM.get(gx*8192+gy);if(!q)continue;
-   for(const j of q){if(j<=i)continue;const b=L[j];let dx=b.x-a.x,dy=b.y-a.y;const m=ra+(b.r||9)*.8,d2=dx*dx+dy*dy;if(d2>=m*m)continue;
+   for(const j of q){if(j<=i)continue;const b=L[j];let dx=b.x-a.x,dy=b.y-a.y;const m=ra+(b.r||9)*.62,d2=dx*dx+dy*dy;if(d2>=m*m)continue;
     let d=Math.sqrt(d2);if(d<.01){const an=(i*2.39+j*1.7)%6.283;dx=Math.cos(an);dy=Math.sin(an);d=.01}else{dx/=d;dy/=d}
     const ov=(m-d)*.6,wa=wt(a),wb=wt(b),sm=wa+wb;a.x-=dx*ov*wb/sm;a.y-=dy*ov*wb/sm;b.x+=dx*ov*wa/sm;b.y+=dy*ov*wa/sm}}}}
 function stepAlly(u,dt){
@@ -3745,7 +3745,7 @@ const CROWD=(()=>{
  function begin(){for(const k of order)slots[k].n=0;nb=0;camQ.copy(cam.quaternion);fine=vh/(2*Math.tan(cam.fov*Math.PI/360)*Math.max(1,cam.position.y))*9>15}
  function add(o,key,prog,opt){
   if(o.bv===undefined)o.bv=Math.random()*256|0;
-  const rc=recipe(key,o.bv),s=(o.r||9)*1.05*rc.big;
+  const rc=recipe(key,o.bv),s=(o.r||9)*1.05*rc.big*CHAR_K;
   const ta=Math.atan2(o.face.x,o.face.y);if(o.__ry===undefined)o.__ry=ta;let da=ta-o.__ry;da=Math.atan2(Math.sin(da),Math.cos(da));o.__ry+=da*.4;
   E.set(0,o.__ry,0);Q.setFromEuler(E);M0.compose(V.set(o.x,0,o.y),Q,S.set(s,s,s));
   const fall=opt&&opt.fall;if(fall!==undefined){E.set(-1.42*fall*(1+.08*Math.sin(fall*9)*(1-fall)),0,0);Q.setFromEuler(E);MJ.compose(V.set(0,-.05*fall-.5*(opt.sink||0),0),Q,ONE);M0.multiply(MJ)}
@@ -3768,7 +3768,7 @@ const CROWD=(()=>{
  function hide(){for(const k of order)slots[k].im.count=0;bgB.count=fgB.count=0}
  return{begin,add,bar,end,hide,slots}})();
 
-const unitH=(o,key)=>(o.r||9)*3.75*((SPEC[key]||{}).big||1);
+const unitH=(o,key)=>(o.r||9)*3.75*CHAR_K*((SPEC[key]||{}).big||1);
 function animMan(r,o,prog,P){
  const g=r.g,u=g.userData;
  if(u.ch){const c=u.ch,ps=manPose(u.rc,o,prog,G.t);g.position.set(o.x,0,o.y);
@@ -3819,15 +3819,15 @@ function syncWorld(dt){
    const age=G.t-b.born,s=age<.35?(.4+1.0*Math.sin(Math.min(1,age/.35)*1.57)*1.0):1;
    const sp=age<.35?Math.min(1.12,.4+age/.35*.72):1;
    const obra=b.bt>0?1-b.bt/b.btM:-1;
-   r.g.position.set(b.x,0,b.y);r.g.scale.set(sp,sp*(age<.35?1+Math.sin(age/.35*3.14)*.12:1)*(obra>=0?.12+.88*obra:1),sp);if(b.ruin){r.g.scale.set(1.06,.3,1.06);r.g.rotation.z=.05;if(!b.smk||G.t>b.smk){b.smk=G.t+.5;burst(b.x+rnd(-20,20),b.y+rnd(-14,14),2,'#5a5048',26,18)}}
-   if((b.bt>0||b.ut>0)&&b.kind!=='wall'){b.scf=b.scf||{};const sc=ensure(b.scf,()=>mkScaffold(b.r));sc.g.position.set(b.x,0,b.y)}
+   r.g.position.set(b.x,0,b.y);r.g.scale.set(sp,BLD_Y*sp*(age<.35?1+Math.sin(age/.35*3.14)*.12:1)*(obra>=0?.12+.88*obra:1),sp);if(b.ruin){r.g.scale.set(1.06,.3*BLD_Y,1.06);r.g.rotation.z=.05;if(!b.smk||G.t>b.smk){b.smk=G.t+.5;burst(b.x+rnd(-20,20),b.y+rnd(-14,14),2,'#5a5048',26,18)}}
+   if((b.bt>0||b.ut>0)&&b.kind!=='wall'){b.scf=b.scf||{};const sc=ensure(b.scf,()=>mkScaffold(b.r));sc.g.position.set(b.x,0,b.y);sc.g.scale.y=BLD_Y}
    const ud=r.g.userData;
    if(ud.blades)ud.blades.rotation.z=G.t*.9+b.ph;
    if(ud.flames)ud.flames.forEach((f,i)=>{const k=1+.3*Math.sin(G.t*13+i*2+b.ph);f.scale.y=6*k;f.scale.x=f.scale.z=2.2*(1.1-.1*k)});
    for(const c of r.g.children)if(c.userData&&c.userData.pip)c.rotation.y=G.t*1.5;
-   if(ud.smoke&&!G.paused&&!G.over){b.smT=(b.smT||0)-dt;if(b.smT<=0){b.smT=.55+Math.random()*.4;G.parts.push({x:b.x+ud.smoke[0],y:b.y+ud.smoke[2],h:ud.smoke[1],vx:5+Math.random()*4,vy:-1.5,vh:11,gv:-3,life:2.6,max:2.6,col:'#d8d4c8',s:3.2,rot:Math.random()*6,vr:.5,smoke:1})}}
-   if(b.bt>0||b.ut>0){const pr=b.bt>0?1-b.bt/b.btM:1-b.ut/b.utM;setBar(r,b.x,(b.bt>0?Math.max(14,ud.top*(.12+.88*pr)):ud.top)+12,b.y,Math.max(22,b.r*1.6),Math.max(.01,pr),0xE8C86A)}
-   else if(!b.ruin)setBar(r,b.x,ud.top+8,b.y,Math.max(26,b.r*1.7),b.hp/b.maxhp,b.hp/b.maxhp>.35?0x82965B:0xc0432f);else if(r.bar)r.bar.visible=false;
+   if(ud.smoke&&!G.paused&&!G.over){b.smT=(b.smT||0)-dt;if(b.smT<=0){b.smT=.55+Math.random()*.4;G.parts.push({x:b.x+ud.smoke[0],y:b.y+ud.smoke[2],h:ud.smoke[1]*BLD_Y,vx:5+Math.random()*4,vy:-1.5,vh:11,gv:-3,life:2.6,max:2.6,col:'#d8d4c8',s:3.2,rot:Math.random()*6,vr:.5,smoke:1})}}
+   if(b.bt>0||b.ut>0){const pr=b.bt>0?1-b.bt/b.btM:1-b.ut/b.utM;setBar(r,b.x,(b.bt>0?Math.max(14,ud.top*BLD_Y*(.12+.88*pr)):ud.top*BLD_Y)+12,b.y,Math.max(22,b.r*1.6),Math.max(.01,pr),0xE8C86A)}
+   else if(!b.ruin)setBar(r,b.x,ud.top*BLD_Y+8,b.y,Math.max(26,b.r*1.7),b.hp/b.maxhp,b.hp/b.maxhp>.35?0x82965B:0xc0432f);else if(r.bar)r.bar.visible=false;
   }
   const prog=(o,cdMax,cd)=>cd>cdMax-.34?1-(cd-(cdMax-.34))/.34:0,rprog=(o,cdMax)=>o.tg&&o.tg.hp>0&&o.cd<cdMax-.08?Math.max(.01,Math.min(1,1-o.cd/(cdMax-.08))):0;
   CROWD.begin();
@@ -3849,7 +3849,7 @@ function syncWorld(dt){
     rf.g.position.set(q.x,0,q.y);rf.g.userData.fl.rotation.y=Math.sin(G.t*2.4+key.ph)*.25}
    const fk=(G.forge?G.forge.a*4+G.forge.w:0);{const o=reg.get(P);if(o&&o.fk!==fk){dyn.remove(o.g);freeObj(o.g);if(o.bar)dyn.remove(o.bar);reg.delete(P)}}
    const sv0=SPEC['p:player'];sv0.fa=G.forge?G.forge.a:0;sv0.fw=G.forge?G.forge.w:0;
-   const r=ensure(P,()=>{const g=buildMan({r:P.r},'p:player');const m=part('oct',0,'#E8C86A',3/(P.r*1.24),4.6/(P.r*1.24),3/(P.r*1.24),0,3.7,0,{noEdge:true});m.castShadow=false;g.add(m);g.userData.gem=m;return g});
+   const r=ensure(P,()=>{const g=buildMan({r:P.r},'p:player');const m=part('oct',0,'#E8C86A',3/(P.r*1.24*CHAR_K),4.6/(P.r*1.24*CHAR_K),3/(P.r*1.24*CHAR_K),0,3.7,0,{noEdge:true});m.castShadow=false;g.add(m);g.userData.gem=m;return g});
    r.g.visible=!G.pvp;if(G.pvp){const pf=ensure(PVFLAG,()=>{EDGE=false;const g=new THREE.Group();g.add(cyl('#3a2a1a',1.1,38,0,0,0,5,{noEdge:true}));const fl=box(heroP().cape,.7,12,18,0,25,9,{noEdge:true});g.add(fl);g.userData.fl=fl;g.add(cone('#E8C86A',2,4,0,38,0,5,{noEdge:true}));return g});pf.g.position.set(P.x,0,P.y);pf.g.userData.fl.rotation.y=Math.sin(G.t*3)*.3}
    r.fk=fk;animMan(r,P,P.swing>0?1-P.swing/.2:0);const gm=r.g.userData.gem;gm.rotation.y=G.t*2.5;gm.position.y=3.75+Math.sin(G.t*3)*.06;
    if(!G.pvp)setBar(r,P.x,r.g.userData.h+14,P.y,32,P.hp/P.maxhp,0x82965B);
