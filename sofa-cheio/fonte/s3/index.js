@@ -4,6 +4,7 @@ import {Boneco} from './boneco.js';
 import {Sala} from './cena.js';
 import {Cobra3} from './cobra.js';
 import {Casa3} from './casa.js';
+import {Olho} from './olho.js';
 const V3=T.Vector3;
 function motor(canvas,alpha){const r=new T.WebGLRenderer({canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance',preserveDrawingBuffer:!!alpha});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;return r}
 function ambiente(r,cena){const p=new T.PMREMGenerator(r);cena.environment=p.fromScene(new RoomEnvironment(),.04).texture;p.dispose()}
@@ -36,7 +37,7 @@ export class Palco{
   /* e: {tela, natal, humor, pl:[{n,look,on,foc,mask,crown,pose}]} */
   sync(e){
     this.e=e;this.sala.tema(e.natal);const N=e.pl.length;const arena=e.tela==='cobra'||e.tela==='casa';this.sala.g.visible=!arena;
-    if(e.tela==='cobra'&&!this.co){this.co=new Cobra3(this);this.c.add(this.co.g)}if(e.tela==='casa'&&!this.ca){this.ca=new Casa3(this);this.c.add(this.ca.g)}if(this.co)this.co.g.visible=e.tela==='cobra';if(this.ca)this.ca.g.visible=e.tela==='casa';
+    if(e.tela==='cobra'&&!this.co){this.co=new Cobra3(this);this.c.add(this.co.g)}if(e.tela==='casa'&&!this.ca){this.ca=new Casa3(this);this.ca.PT=this.pts;this.c.add(this.ca.g)}if(this.co)this.co.g.visible=e.tela==='cobra';if(this.ca)this.ca.g.visible=e.tela==='casa';
     if(e.tela!==this.modo){this.modo=e.tela;this.corte=arena||this.eraArena||!this.jafoi;this.eraArena=arena;this.jafoi=true}
     if(!arena){this.sala.medida(N);const v={};e.pl.forEach((p,i)=>{v[p.n]=1;let b=this.bon[p.n];if(!b){b=this.bon[p.n]=new Boneco(p.look);b.g.position.set(this.sala.lugar(i,N),7,-.75);b.cai=1;b.vy=0;this.c.add(b.g)}b.vestir(p.look,!!p.mask,!!p.crown);b.idx=i;b.N=N;b.pl=p;b.g.visible=true});Object.keys(this.bon).forEach(n=>{if(!v[n]){this.c.remove(this.bon[n].g);delete this.bon[n]}})}
     else Object.keys(this.bon).forEach(n=>this.bon[n].g.visible=false);
@@ -74,4 +75,4 @@ export class Palco{
     if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,this.c.traverse(m=>{if(m.material)m.material.needsUpdate=true});this.tam(this.w,this.h);this.ms=20}}}
   }
 }
-export {Boneco,T};
+export {Boneco,T,Olho};
