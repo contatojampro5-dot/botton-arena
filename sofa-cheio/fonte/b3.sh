@@ -1,0 +1,1 @@
+cd /home/claude/festa && npx esbuild s3/index.js --bundle --minify --format=iife --global-name=T3 --target=chrome63 --supported:destructuring=true --supported:object-rest-spread=true --outfile=out/tv3d.js --log-level=warning && ls -la out/tv3d.js
