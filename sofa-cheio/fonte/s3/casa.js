@@ -2,7 +2,6 @@ import * as T from 'three';
 import {Boneco,M,COR} from './boneco.js';
 import {cx,cil,esf,arvore,presente,tela,madeira,xadrez,luzinha,floco,COLUZ} from './cena.js';
 import {Predio,TP} from './predio.js';
-import {Golpe} from './golpe.js';
 import {Teatro,vira} from './teatro.js';
 import {Fagulha} from './cobra.js';
 import {enfeita,tapete} from './natal.js';
@@ -161,9 +160,6 @@ export class Casa3{
   }
   /* expulsão: a câmera sai para a rua */
   rua(P,j,g,t,dt,te){
-    /* corpo encontrado: reconstituição do crime, com o culpado só de sombra */
-    if(g.st==='achou'&&g.gp){const a=te>2.3&&te<2.3+4.85;if(!this.go){this.go=new Golpe(P.c.environment)}if(a&&!this.goA){this.go.poe(null,j.quem(g.ult).look,g.gp.c,true);this.goA=true}if(a!==!!this.px&&P.aoRua)P.aoRua(a);this.px=a?this.go:null;if(a)this.go.quadro(t,dt,P.cam.aspect,k=>P.aoCena&&P.aoCena(k),te-2.3);return}
-    if(this.goA){this.goA=false;this.px=null;if(P.aoRua)P.aoRua(false)}
     const vai=g.st==='fora'&&g.fora>=0;if((vai||(g.st==='reune'&&te>1.5))&&!this.pre){this.pre=new Predio(P.c.environment,P.e.natal);this.pre.cam.position.set(0,30,60);P.r.compile(this.pre.c,this.pre.cam)}
     const at=vai&&te>TP.corte&&this.pre;if(at&&!this.px){this.pre.poe(j.ids.filter(n=>n===g.fora||!g.dead[n]),n=>j.quem(n),g.fora,g.cena);this.pre.ini=false}if(!!at!==!!this.px&&P.aoRua)P.aoRua(!!at);this.px=at||null;if(at){this.pre.cam.aspect=P.cam.aspect;this.pre.cam.updateProjectionMatrix();this.pre.quadro(t,dt,te,g.sab.indexOf(g.fora)>=0,k=>P.aoCena&&P.aoCena(k))}
   }
