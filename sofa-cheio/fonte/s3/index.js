@@ -72,7 +72,7 @@ export class Palco{
       const um=e.pl.filter(p=>p.foc).length===1;this.foco.intensity+=((um&&fx?85:0)-this.foco.intensity)*k;if(fx){this.foco.position.set(fx.x*.8,12.5,8);this.foco.target.position.set(fx.x,1,fx.z)}
     }else{this.foco.intensity=0;const a=e.tela==='cobra'?this.co:this.ca;a.quadro(t,dt,jogo,this)}
     if(this.cf.count){const o=this.ob||(this.ob=new T.Object3D());let v=0;this.cfd.forEach((q,i)=>{q.y-=q.v*dt;q.r+=q.g*dt;o.position.set(q.x+Math.sin(q.r)*.3,q.y,q.z);o.rotation.set(q.r,q.r*.7,0);o.updateMatrix();this.cf.setMatrixAt(i,o.matrix);if(q.y>-1)v++});this.cf.instanceMatrix.needsUpdate=true;if(!v)this.cf.count=0}
-    this.r.render(this.c,this.cam);
+    const px=e.tela==='casa'&&this.ca.px;if(!px&&this.ca&&this.ca.px===undefined)this.ca.px=null;if(e.tela!=='casa'&&this.ca&&this.ca.px){this.ca.px=null;if(this.aoRua)this.aoRua(false)}if(px){this.r.toneMappingExposure=1;this.r.render(px.c,px.cam)}else this.r.render(this.c,this.cam);
     /* TV fraca: reduz resolução e sombras até ficar fluido */
     if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,this.c.traverse(m=>{if(m.material)m.material.needsUpdate=true});this.tam(this.w,this.h);this.ms=20}}}
   }
