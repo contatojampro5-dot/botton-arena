@@ -6,6 +6,8 @@ import {Cobra3} from './cobra.js';
 import {Casa3} from './casa.js';
 import {Teatro} from './teatro.js';
 import {Olho} from './olho.js';
+import {Predio} from './predio.js';
+import {Portal} from './portal.js';
 import {Golpe,DUR,GELOU} from './golpe.js';
 const V3=T.Vector3;
 function motor(canvas,alpha){const r=new T.WebGLRenderer({canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance',preserveDrawingBuffer:!!alpha});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;return r}
@@ -33,12 +35,13 @@ export class Palco{
     this.cf=new T.InstancedMesh(new T.PlaneGeometry(.2,.32),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.6}),220);this.cf.count=0;this.cf.frustumCulled=false;this.c.add(this.cf);this.cfd=[];this.tam(innerWidth,innerHeight)
   }
   tam(w,h){this.w=w;this.h=h;this.r.setPixelRatio(1);const e=Math.min(1,1920/w)*this.esc;this.r.setSize(Math.round(w*e),Math.round(h*e),false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
+  predio(){return this._pr||(this._pr=new Predio(this.c.environment,true))}
   festa(){const C=[0xffc93c,0xff5a5f,0x3d86ff,0x10b98a,0xffffff].map(c=>new T.Color(c));this.cfd=[];for(let i=0;i<220;i++){this.cfd.push({x:(Math.random()-.5)*20,y:8+Math.random()*9,z:Math.random()*5-1,r:Math.random()*6,v:1.6+Math.random()*1.6,g:2+Math.random()*4});this.cf.setColorAt(i,C[i%5])}this.cf.instanceColor.needsUpdate=true;this.cf.count=220}
   ceu(n,b){const k=b?'b':n?'n':'d';return(this.cs||(this.cs={b:new T.Color(0x02030a),n:new T.Color(0x24376e),d:new T.Color(0xa5dcf7)}))[k]}
   treme(f){this.trem=Math.max(this.trem,f)}
   /* e: {tela, natal, humor, pl:[{n,look,on,foc,mask,crown,pose}]} */
   sync(e){
-    this.e=e;this.sala.tema(e.natal);const N=e.pl.length;const arena=e.tela==='cobra'||e.tela==='casa';this.sala.g.visible=!arena;
+    this.e=e;const por=e.tela==='portal';if(this.po&&!por)this.po.sai();if(por){if(!this.po)this.po=new Portal(this);this.po.entra();this.po.sync(e.pl,e.mau||[]);this.modo='portal';this.cf.count=0;return}this.sala.tema(e.natal);const N=e.pl.length;const arena=e.tela==='cobra'||e.tela==='casa';this.sala.g.visible=!arena;
     if(e.tela==='cobra'&&!this.co){this.co=new Cobra3(this);this.c.add(this.co.g)}if(e.tela==='casa'&&!this.ca){this.ca=new Casa3(this);this.ca.PT=this.pts;this.c.add(this.ca.g)}if(this.co)this.co.g.visible=e.tela==='cobra';if(this.ca)this.ca.g.visible=e.tela==='casa';
     if(e.tela!==this.modo){this.modo=e.tela;this.corte=arena||this.eraArena||!this.jafoi;this.eraArena=arena;this.jafoi=true}
     if(!arena){this.sala.medida(N);const v={};e.pl.forEach((p,i)=>{v[p.n]=1;let b=this.bon[p.n];if(!b){b=this.bon[p.n]=new Boneco(p.look);b.g.position.set(this.sala.lugar(i,N),7,-.75);b.cai=1;b.vy=0;this.c.add(b.g)}b.vestir(p.look,!!p.mask,!!p.crown);b.idx=i;b.N=N;b.pl=p;b.g.visible=true});Object.keys(this.bon).forEach(n=>{if(!v[n]){this.c.remove(this.bon[n].g);delete this.bon[n]}})}
@@ -55,11 +58,12 @@ export class Palco{
     else if(nf===1){const x=this.sala.lugar(f,N),d=Math.max(13.4,dist(w+3,0)*.8);A.o.set(x*.6,d*.168+1,-1);A.p.set(x*.5,d*.16+1.6,d)}
     else{const d=dist(w+4.6,14.6);A.o.set(0,d*.2+1,-1);A.p.set(0,d*.2+1.3,d)}
   }
-  proj(v){const q=v.clone().project(this.cam);return{x:(q.x+1)/2*this.w,y:(1-q.y)/2*this.h}}
-  cabeca(n){const b=this.bon[n];if(!b||!b.g.visible)return null;const p=b.g.position;return this.proj(new V3(p.x,p.y+2.15*b.g.scale.y+b.c.position.y,p.z))}
-  pe(n){const b=this.bon[n];if(!b)return null;if(b.pose!=='senta')return this.proj(new V3(b.g.position.x,-.1,b.g.position.z+.5));return this.proj(new V3(b.g.position.x,.72,.05))}
+  proj(v){const q=v.clone().project(this.e&&this.e.tela==='portal'?this.po.pr.cam:this.cam);return{x:(q.x+1)/2*this.w,y:(1-q.y)/2*this.h}}
+  cabeca(n){if(this.e.tela==='portal'){const v=this.po.cabeca(n);return v&&this.proj(v)}const b=this.bon[n];if(!b||!b.g.visible)return null;const p=b.g.position;return this.proj(new V3(p.x,p.y+2.15*b.g.scale.y+b.c.position.y,p.z))}
+  pe(n){if(this.e.tela==='portal'){const v=this.po.pe(n);return v&&this.proj(v)}const b=this.bon[n];if(!b)return null;if(b.pose!=='senta')return this.proj(new V3(b.g.position.x,-.1,b.g.position.z+.5));return this.proj(new V3(b.g.position.x,.72,.05))}
   quadro(t,dt,jogo){
     const e=this.e;if(!e)return;const T0=performance.now(),k=1-Math.exp(-dt*3.4);
+    if(e.tela==='portal'){const c=this.po.pr.cam;if(c.aspect!==this.w/this.h){c.aspect=this.w/this.h;c.updateProjectionMatrix()}this.po.quadro(t,dt,e.cap===undefined?-1:e.cap(),0,k=>this.aoCena&&this.aoCena(k));this.r.toneMappingExposure=this.po.exp;this.r.render(this.po.pr.c,c);this.mede(dt);return}
     if(this.corte){this.p.copy(this.alvo.p);this.o.copy(this.alvo.o);this.corte=false}else{this.p.lerp(this.alvo.p,k);this.o.lerp(this.alvo.o,k)}
     const s=t/1000;this.cam.position.copy(this.p);const ar=e.tela==='cobra'||e.tela==='casa';if(!ar){this.cam.position.x+=Math.sin(s*.19)*.35;this.cam.position.y+=Math.sin(s*.27)*.12}
     if(this.trem>0){this.trem=Math.max(0,this.trem-dt*2.4);const q=this.trem*this.trem*(ar?1.5:.4);this.cam.position.x+=(Math.random()-.5)*q;this.cam.position.y+=(Math.random()-.5)*q}this.cam.lookAt(this.o);
@@ -75,7 +79,10 @@ export class Palco{
     if(this.cf.count){const o=this.ob||(this.ob=new T.Object3D());let v=0;this.cfd.forEach((q,i)=>{q.y-=q.v*dt;q.r+=q.g*dt;o.position.set(q.x+Math.sin(q.r)*.3,q.y,q.z);o.rotation.set(q.r,q.r*.7,0);o.updateMatrix();this.cf.setMatrixAt(i,o.matrix);if(q.y>-1)v++});this.cf.instanceMatrix.needsUpdate=true;if(!v)this.cf.count=0}
     const px=e.tela==='casa'&&this.ca.px;if(!px&&this.ca&&this.ca.px===undefined)this.ca.px=null;if(e.tela!=='casa'&&this.ca&&this.ca.px){this.ca.px=null;if(this.aoRua)this.aoRua(false)}if(px){this.r.toneMappingExposure=1;this.r.render(px.c,px.cam)}else this.r.render(this.c,this.cam);
     /* TV fraca: reduz resolução e sombras até ficar fluido */
-    if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,this.c.traverse(m=>{if(m.material)m.material.needsUpdate=true});this.tam(this.w,this.h);this.ms=20}}}
+    this.mede(dt)
+  }
+  mede(dt){
+    if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,[this.c,this._pr&&this._pr.c].forEach(c=>c&&c.traverse(m=>{if(m.material)m.material.needsUpdate=true}));this.tam(this.w,this.h);this.ms=20}}}
   }
 }
 export {Boneco,T,Olho,Golpe};
