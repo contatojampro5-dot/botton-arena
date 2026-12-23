@@ -72,13 +72,14 @@ export class Boneco{
     const R=new T.Group();tr.add(R);this.olhos=new T.Group();R.add(this.olhos);const P=PRETO(),B=BRANCO();this.pup=[];
     if(mask)R.add(mascara(f));
     const zz=mask?.2:0,ey=.2;
-    const olho=(x,r,y=ey)=>{const z=frente(f,x,y)+zz;const g=new T.Group();g.position.set(x,y,z-.045);g.add(E(r,B,0,0,0,1,1.12,.55,24));const pu=new T.Group();pu.add(E(r*.58,P,0,0,r*.36,1,1.08,.5,20));pu.add(E(r*.2,M(0xffffff,{emissive:0xffffff,emissiveIntensity:.8}),r*.2,r*.26,r*.64,1,1,.5,10));g.add(pu);this.pup.push(pu);this.olhos.add(g);return g};
+    this.oG=[];this.lidP=[];this.alt=null;
+    const olho=(x,r,y=ey)=>{const z=frente(f,x,y)+zz;const g=new T.Group();g.position.set(x,y,z-.045);g.add(E(r,B,0,0,0,1,1.12,.55,24));const pu=new T.Group();pu.add(E(r*.58,P,0,0,r*.36,1,1.08,.5,20));pu.add(E(r*.2,M(0xffffff,{emissive:0xffffff,emissiveIntensity:.8}),r*.2,r*.26,r*.64,1,1,.5,10));g.add(pu);this.pup.push(pu);const li=new T.Mesh(new T.SphereGeometry(r*1.1,22,12,0,Math.PI*2,0,Math.PI/2),cd);li.scale.set(1,1.14,.62);li.visible=false;g.add(li);g.r=r;g.x0=x;g.li=li;g.pu=pu;this.oG.push(g);this.olhos.add(g);return g};
     if(ol===0||(mask&&ol===4)){olho(-.25,.175);olho(.25,.175)}
-    if(ol===1){[-.25,.25].forEach(x=>{const g=olho(x,.175);const l=new T.Mesh(new T.SphereGeometry(.192,24,14,0,Math.PI*2,0,Math.PI/2),cd);l.scale.set(1,1.14,.62);l.rotation.x=.12;g.add(l)})}
+    if(ol===1){[-.25,.25].forEach(x=>{const g=olho(x,.175);const l=new T.Mesh(new T.SphereGeometry(.192,24,14,0,Math.PI*2,0,Math.PI/2),cd);l.scale.set(1,1.14,.62);l.rotation.x=.12;g.add(l);this.lidP.push(l)})}
     if(ol===2){olho(-.27,.225);olho(.27,.14)}
     if(ol===3)olho(0,.27,.22);
-    if(ol===4&&!mask)[-.26,.26].forEach(x=>{const a=TO(.13,.036,P,Math.PI,x,ey-.05,frente(f,x,ey)+.01);this.olhos.add(a)});
-    if(ol===5){[-.25,.25].forEach(x=>olho(x,.17));[-1,1].forEach(s=>{const b=CAP(.042,.24,P,s*.26,ey+.2,frente(f,.26,ey+.2)+.05+zz);b.rotation.z=Math.PI/2+s*.42;R.add(b)})}
+    if(ol===4&&!mask){olho(-.25,.175);olho(.25,.175);this.oG.forEach(g=>g.visible=false);this.alt=[]}if(ol===4&&!mask)[-.26,.26].forEach(x=>{const a=TO(.13,.036,P,Math.PI,x,ey-.05,frente(f,x,ey)+.01);this.olhos.add(a);this.alt.push(a)});
+    if(ol===5){[-.25,.25].forEach(x=>olho(x,.17));[-1,1].forEach(s=>{const b=CAP(.042,.24,P,s*.26,ey+.2,frente(f,.26,ey+.2)+.05+zz);b.rotation.z=Math.PI/2+s*.42;R.add(b);this.lidP.push(b)})}
     const by=ac===10?-.2:-.12,bz=frente(f,0,by)+.004,bg=new T.Group();bg.position.set(0,by,bz);this.boca=bg;R.add(bg);
     const ve=M(0xff5a6e,{roughness:.35});
     if(bo===0){const a=TO(.19,.034,P,Math.PI*.8,0,.06,0);a.rotation.z=Math.PI*1.1;bg.add(a)}
@@ -87,14 +88,35 @@ export class Boneco{
     if(bo===3){const a=TO(.18,.032,P,Math.PI*.8,0,.06,0);a.rotation.z=Math.PI*1.1;bg.add(a);const l=E(.085,ve,.07,-.14,.02,1,1.15,.4);bg.add(l)}
     if(bo===4){const m=chapa(s=>{s.moveTo(-.2,.06);s.lineTo(.2,.06);s.lineTo(.17,-.1);s.lineTo(-.17,-.1)},.02,P);bg.add(m);for(let i=0;i<4;i++){const d=new T.Mesh(new T.BoxGeometry(.075,.13,.03),B);d.position.set(-.123+i*.082,-.02,.03);bg.add(d)}}
     if(bo===5){const a=TO(.17,.034,P,Math.PI*.75,0,-.19,0);a.rotation.z=Math.PI*.125;bg.add(a)}
+    /* reações: sobrancelhas, outras bocas e a gota de suor */
+    const ha=ol===3?.32:.27;this.sob=[-1,1].map(s=>{const x=s*(ol===3?.15:.26),y=ey+ha,b=CAP(.043,.2,P,x,y,frente(f,x,Math.min(y,.5))+.07+zz);b.y0=y;b.visible=false;R.add(b);return b});
+    const zb=bz+.03,alt={};const nova=(k,fn)=>{const g=new T.Group();g.position.set(0,by-.02,zb);g.visible=false;fn(g);R.add(g);alt[k]=g};
+    nova('susto',g=>{g.add(E(.155,P,0,-.05,0,1,1.3,.4),E(.09,ve,0,-.15,.045,1.05,.7,.3))});
+    nova('medo',g=>{const m=chapa(s=>{s.moveTo(-.2,.05);s.lineTo(.2,.05);s.lineTo(.2,-.1);s.lineTo(-.2,-.1)},.02,P);g.add(m);for(let i=0;i<5;i++){const d=new T.Mesh(new T.BoxGeometry(.062,.055,.03),B);d.position.set(-.148+i*.074,.012,.03);const e=d.clone();e.position.y=-.062;g.add(d,e)}});
+    nova('desconf',g=>{const a=CAP(.034,.2,P,0,-.02,0);a.rotation.z=Math.PI/2-.3;g.add(a)});
+    nova('inocente',g=>{g.add(TO(.055,.03,P,Math.PI*2,.03,-.02,0))});
+    this.bX=alt;this.gota=E(.075,M(0x9fe0ff,{roughness:.05,envMapIntensity:1.6}),.5,.42,frente(f,.44,.3)+.06,.8,1.25,.6,12);this.gota.visible=false;R.add(this.gota);this.hum='';this.v={e:1,p:1,l:0,s:0,a:0,j:0,y:0};
     [-1,1].forEach(s=>{const x=s*.46,y=.0;const b=E(.1,M(0xff7f8f,{transparent:true,opacity:.38,roughness:.8}),x,y,frente(f,x,y)-.015,1,.75,.35,16);b.rotation.y=s*.55;R.add(b)});
-    if(!crown&&!(mask&&(ac===2||ac===12)))tr.add(acessorio(ac,f));if(crown)tr.add(coroa(f));
+    this.ace=null;if(!crown&&!(mask&&(ac===2||ac===12))){this.ace=acessorio(ac,f);tr.add(this.ace)}if(crown)tr.add(coroa(f));
     /* bracinhos e pés */
     this.br=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*(f===1?.7:.72),.02,.06);const a=CAP(.125,.24,cm,s*.05,-.17,0);p.add(a);p.rotation.z=s*.38;tr.add(p);return p});
     this.pes=[-1,1].map(s=>{const p=E(.2,cd,s*.3,.13,.08,1,.7,1.35,20);this.c.add(p);return p});
     this.c.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=false}});corpo.receiveShadow=true;
   }
   saltar(f=1){this.pulo=1;this.pf=f}
+  /* rosto e corpo reagindo. humor: neutro, desconf, medo, susto, inocente; mira: para onde olha (ângulo no mundo) */
+  sente(dt,t,tr,rx,rz){
+    const h=this.humor||'neutro',v=this.v,A={neutro:[1,1,0],desconf:[1,.9,1],medo:[1.22,.55,0],susto:[1.62,.42,0],inocente:[1.05,.95,0]}[h];
+    if(this.hum!==h){this.hum=h;const n=h==='neutro';Object.keys(this.bX).forEach(k=>this.bX[k].visible=k===h);this.boca.visible=n;this.sob.forEach(b=>b.visible=!n);this.lidP.forEach(b=>b.visible=n);if(this.alt){this.alt.forEach(b=>b.visible=n);this.oG.forEach(g=>g.visible=!n)}}
+    const q=dt<=.011&&this.ja?1:1-Math.exp(-dt*(h==='susto'?26:12));v.e+=(A[0]-v.e)*q;v.p+=(A[1]-v.p)*q;v.l+=(A[2]-v.l)*q;
+    let d=0;if(this.mira!==null&&this.mira!==undefined){d=((this.mira-this.g.rotation.y+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;d=Math.max(-1,Math.min(1,d))}v.y+=(d-v.y)*(1-Math.exp(-dt*(h==='susto'?20:9)));
+    this.oG.forEach(g=>{g.scale.setScalar(v.e);g.pu.scale.setScalar(v.p);g.pu.position.z=g.r*.7*(1-v.p);g.li.visible=v.l>.08&&!(this.lidP.length&&this.hum==='neutro');g.li.rotation.set(-1.1+v.l*1.25,0,-Math.sign(g.x0||1)*.16*v.l)});
+    const S=this.sob;if(h!=='neutro'){const w=Math.sin(t*(h==='medo'?26:3))*(h==='medo'?.02:.008);[0,1].forEach(i=>{const s=i?1:-1,b=S[i];let y=0,r=0;if(h==='desconf'){const alto=(v.y>=0?1:0)===i;y=alto?.1:-.035;r=alto?s*-.12:s*.42}else if(h==='medo'){y=.09;r=-s*.42}else if(h==='susto'){y=.24;r=-s*.2}else{y=.12;r=-s*.1}b.position.y+=(b.y0+y+w-b.position.y)*q;b.rotation.z+=(Math.PI/2+r-b.rotation.z)*q})}
+    if(h==='medo'){this.bX.medo.position.x=Math.sin(t*44)*.014;this.bX.medo.scale.y=1+Math.sin(t*38)*.14}if(h==='susto')this.bX.susto.scale.y=1+Math.sin(t*30)*.09;
+    const g=this.gota;g.visible=h==='medo';if(g.visible){const k=(t*.8)%1;g.position.y=.46-k*.42;g.scale.y=1.25+k*.4}
+    if(this.ace){const ac=this.look[4];let y=0;if(h==='susto')y=ac===2||ac===12?.4:[1,4,9,11,13,15].includes(ac)?.3:0;else if(ac===12)y=h==='desconf'?-.2:h==='medo'?.3:0;v.j+=(y-v.j)*q;this.ace.position.y=v.j}
+    const tm=h==='medo'?Math.sin(t*47)*.022:h==='susto'?Math.sin(t*60)*.03:0;tr.position.x=tm;tr.rotation.set(rx+(h==="susto"?-.2:h==="desconf"?.07:h==="medo"?-.05:0),v.y*.62,rz+(h==='desconf'?-v.y*.13:h==='susto'?v.y*.16:0));
+  }
   /* vida: respira, pisca, olha, anda gingando, senta, comemora */
   anima(dt,now){
     this.t+=dt;const t=this.t,c=this.c,tr=this.tr,pose=this.pose;
@@ -104,11 +126,11 @@ export class Boneco{
     if(pose==='festa'){const q=Math.abs(Math.sin(t*5.2));y+=q*.42;sy*=1+(q-.5)*.12}
     if(pose==='triste')rx+=.16;
     if(this.pulo>0){this.pulo=Math.max(0,this.pulo-dt*2.1);const k=1-this.pulo;y+=Math.sin(Math.min(1,k*1.25)*Math.PI)*.65*(this.pf||1)*(k<.8?1:0);sy*=k<.12?1-.9*k:k>.8?1-.22*Math.sin((k-.8)/.2*Math.PI):1.08}
-    c.position.y=y;tr.scale.set(1/Math.sqrt(sy),sy,1/Math.sqrt(sy));tr.rotation.set(rx,0,rz);
+    c.position.y=y;tr.scale.set(1/Math.sqrt(sy),sy,1/Math.sqrt(sy));this.sente(dt,t,tr,rx,rz);
     const s=pose==='senta';this.poseK+=((s?1:0)-this.poseK)*Math.min(1,dt*8);const k=this.poseK;
     this.pes.forEach((p,i)=>{const d=i?1:-1,q=Math.sin(f+(i?Math.PI:0));p.position.set(d*.3,.13+Math.max(0,q)*.2*a+k*.1,.08+q*.3*a+k*.5);p.rotation.x=-k*1.1+(s?Math.sin(t*1.7+i)*.12:0)});
-    this.br.forEach((b,i)=>{const d=i?1:-1;let z=.38+Math.sin(t*2.1+i)*.05,x=Math.sin(f+(i?0:Math.PI))*.9*a;if(pose==='festa'||this.pulo>.25)z=2.3+Math.sin(t*14+i)*.3;if(pose==='triste')z=.12;b.rotation.set(x,0,d*z)});
+    const hu=this.hum;this.br.forEach((b,i)=>{const d=i?1:-1;let z=.38+Math.sin(t*2.1+i)*.05,x=Math.sin(f+(i?0:Math.PI))*.9*a;if(pose==='festa'||this.pulo>.25)z=2.3+Math.sin(t*14+i)*.3;if(pose==='triste')z=.12;else if(hu==='susto')z=2.5+Math.sin(t*40+i)*.16;else if(hu==='medo'&&a<.5){z=.1;x=-1.75+Math.sin(t*34+i)*.1}else if(hu==='desconf'&&a<.5&&i===(this.v.y>0?0:1)){z=.2;x=-1.3}b.rotation.set(x,0,d*z)});
     this.pisca-=dt;if(this.pisca<0)this.pisca=2+Math.random()*3.4;this.olhos.scale.y=this.pisca<.13?.12:1;this.olhos.position.y=this.pisca<.13?.17:0;
-    const ox=Math.sin(t*.55)*Math.sin(t*.23)*.055+this.olhar*.05;this.pup.forEach(p=>{p.position.x+=(ox-p.position.x)*Math.min(1,dt*6)});
+    const ox=Math.sin(t*.55)*Math.sin(t*.23)*.055+this.olhar*.05;const lk=this.v.y,mi=this.mira!==null&&this.mira!==undefined;this.oG.forEach(g=>{const p=g.pu,m=g.r*.42,tx=mi?Math.max(-m,Math.min(m,lk*.13+(hu==='susto'||hu==='medo'?Math.sin(t*31)*.012:0))):ox,ty=mi?(this.miraY||0)*(hu==='inocente'?1.4:1):0,q=Math.min(1,dt*13);p.position.x+=(tx-p.position.x)*q;p.position.y+=(ty-p.position.y)*q});
   }
 }

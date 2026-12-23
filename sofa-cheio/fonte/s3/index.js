@@ -4,6 +4,7 @@ import {Boneco} from './boneco.js';
 import {Sala} from './cena.js';
 import {Cobra3} from './cobra.js';
 import {Casa3} from './casa.js';
+import {Teatro} from './teatro.js';
 import {Olho} from './olho.js';
 const V3=T.Vector3;
 function motor(canvas,alpha){const r=new T.WebGLRenderer({canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance',preserveDrawingBuffer:!!alpha});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;return r}
@@ -63,6 +64,7 @@ export class Palco{
     if(this.trem>0){this.trem=Math.max(0,this.trem-dt*2.4);const q=this.trem*this.trem*(ar?1.5:.4);this.cam.position.x+=(Math.random()-.5)*q;this.cam.position.y+=(Math.random()-.5)*q}this.cam.lookAt(this.o);
     const kl=1-Math.exp(-dt*(e.humor==='breu'?14:4));for(const c in this.luz)this.luz[c]+=(this.al[c]-this.luz[c])*kl;const L=this.luz;this.sol.intensity=2.7*L.sol;this.hemi.intensity=.95*L.hemi;this.contra.intensity=e.tela==='casa'&&e.humor==='casa'?1.5:.95*L.sol+.05;this.r.toneMappingExposure=(ar?.86:1.08)*(e.humor==='breu'?.1+.9*L.env:.35+.65*L.env);
     if(!ar&&this.cam.near!==1){this.cam.near=1;this.cam.updateProjectionMatrix()}this.c.background=this.ceu(e.natal,e.humor==='breu');if(!ar){this.sol.position.set(-6,11,9);this.sol.target.position.set(0,1,-1);const c=this.sol.shadow.camera,m=this.sala.w/2+5;if(c.right!==m){c.left=-m;c.right=m;c.top=9;c.bottom=-6;c.far=34;c.updateProjectionMatrix()}this.contra.position.set(6,6,-2);this.sala.anima(dt,s,L)
+      {const te=this.te||(this.te=new Teatro());te.som=this.aoSusto;const L=Object.keys(this.bon).map(n=>({n:+n,b:this.bon[n]})).filter(q=>q.b.pl&&!q.b.cai);if(e.tenso){L.forEach(q=>{q.x=q.b.g.position.x*1.5;q.z=q.b.g.position.z});te.anda(L,dt,{foco:e.foco,medo:e.tenso>1});this.tn=true}else if(this.tn){this.tn=false;te.larga(L.map(q=>q.b))}}
       let fx=null;Object.keys(this.bon).forEach(n=>{const b=this.bon[n],p=b.pl;if(!p)return;const x=this.sala.lugar(b.idx,b.N),pe=p.pose||'senta',de=pe!=='senta'||p.foc,az=de?.9:-.72,ay=de?0:1.43;b.pose=pe==='senta'&&p.foc?'pe':pe;
         if(b.cai){b.vy-=24*dt;b.g.position.y+=b.vy*dt;b.g.position.x=x;b.g.position.z=-.72;if(b.g.position.y<1.43){b.g.position.y=1.43;b.cai=0;b.saltar(.35);if(this.aoCair)this.aoCair(+n)}b.pose='senta'}
         else{const q=1-Math.exp(-dt*7),dz=az-b.g.position.z;b.g.position.x+=(x-b.g.position.x)*q;b.g.position.z+=dz*q;b.g.position.y+=(ay-b.g.position.y)*q}

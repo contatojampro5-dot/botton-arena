@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Boneco,M,COR} from './boneco.js';
+import {vira} from './teatro.js';
 import {cx,cil,esf,presente,tela,brilho} from './cena.js';
 import {Casa3,X,Z,ESC} from './casa.js';
 /* ===== O jogo na mão: câmera própria, e só se vê o que o personagem enxerga ===== */
@@ -47,10 +48,10 @@ export class Olho{
   quadro(t,dt,E){
     if(!this.tam())return;const s=t/1000,ca=this.ca,ex=X(E.eu.x),ez=Z(E.eu.y),fan=E.eu.fan;
     this.R+=((fan?60:E.R)-this.R)*Math.min(1,dt*(E.apag?5:2.5));this.U.vpR.value=this.R;this.U.vpP.value.set(ex,ez);this.U.vpE.value=E.apag?.35:1;if(fan){if(!this.lim){for(let i=0;i<NR*4;i++)this.dados[i]=255;this.tx.needsUpdate=true;this.lim=true}}else{this.lim=false;this.raios(ex,ez,E.W)}
-    const poe=(n,x,z,dx,dy,b0,look,fn,liso)=>{const b=this.boneco(n,look,fn),v=Math.hypot(dx,dy);if(b.novo||Math.hypot(b.g.position.x-x,b.g.position.z-z)>7){b.g.position.set(x,0,z);b.novo=false}else{const k=liso?1:1-Math.exp(-dt*12);b.g.position.x+=(x-b.g.position.x)*k;b.g.position.z+=(z-b.g.position.z)*k}b.vel=b0?0:v;if(v>.1)b.dir=Math.atan2(dx,dy);else b.dir*=1-Math.min(1,dt*3);let dg=(((b.dir||0)-b.g.rotation.y+Math.PI)%TAU+TAU)%TAU-Math.PI;b.g.rotation.y+=dg*(1-Math.exp(-dt*12));b.g.position.y=fn?.5+Math.sin(s*2.4+n)*.18:0;b.pose='pe';b.anima(dt,t);b.c.rotation.z=b0?Math.sin(s*11)*.05:0;b.uso=t;b.oc=b0};
+    const poe=(n,x,z,dx,dy,b0,look,fn,liso)=>{const b=this.boneco(n,look,fn),v=Math.hypot(dx,dy);if(b.novo||Math.hypot(b.g.position.x-x,b.g.position.z-z)>7){b.g.position.set(x,0,z);b.novo=false}else{const k=liso?1:1-Math.exp(-dt*12);b.g.position.x+=(x-b.g.position.x)*k;b.g.position.z+=(z-b.g.position.z)*k}b.vel=b0?0:v;if(v>.1)b.dir=Math.atan2(dx,dy);else b.dir*=1-Math.min(1,dt*3);let dg=(((b.dir||0)-b.g.rotation.y+Math.PI)%TAU+TAU)%TAU-Math.PI;b.g.rotation.y+=dg*(1-Math.exp(-dt*12));b.g.position.y=fn?.5+Math.sin(s*2.4+n)*.18:0;b.pose='pe';const hu=E.hum&&E.hum[n];if(hu&&!fn){b.humor=hu.h;if(hu.a)vira(b,X(hu.a[0])-b.g.position.x,Z(hu.a[1])-b.g.position.z);else if(hu.h==='inocente'){b.mira=(n%2?.5:-.5);b.miraY=.06}else b.mira=null;if(hu.pula)b.saltar(.8)}else{b.humor='neutro';b.mira=null}b.anima(dt,t);b.c.rotation.z=b0?Math.sin(s*11)*.05:0;b.uso=t;b.oc=b0};
     poe(-9,ex,ez,E.eu.dx,E.eu.dy,E.eu.b,E.look,fan,true);Object.keys(E.out).forEach(n=>{const o=E.out[n];if(o.look)poe(+n,X(o.x),Z(o.y),o.dx,o.dy,o.b,o.look,o.fan)});
     Object.keys(this.b).forEach(n=>{const b=this.b[n];if(b.uso!==t){this.c.remove(b.g);delete this.b[n]}});
-    const vi={};E.est.forEach(e=>{vi[e[0]]=1;if(!this.est[e[0]]){const q=ca.gelo.clone();q.visible=true;const b=new Boneco(e[3]);b.g.scale.setScalar(1.45);b.pose='triste';b.pisca=1e9;b.anima(.01,0);b.br.forEach((a,i)=>a.rotation.z=(i?1:-1)*2.2);b.c.traverse(m=>{if(m.isMesh){m.castShadow=false;m.material=m.material.clone();if(m.material.color)m.material.color.lerp(new T.Color(0x9fdcff),.42)}});q.add(b.g);q.position.set(X(e[1]),0,Z(e[2]));this.c.add(q);this.est[e[0]]=q}});Object.keys(this.est).forEach(n=>{if(!vi[n]){this.c.remove(this.est[n]);delete this.est[n]}});
+    const vi={};E.est.forEach(e=>{vi[e[0]]=1;if(!this.est[e[0]]){const q=ca.gelo.clone();q.visible=true;const b=new Boneco(e[3]);b.g.scale.setScalar(1.45);b.pose='triste';b.pisca=1e9;b.ja=true;b.humor='susto';b.anima(.01,0);b.br.forEach((a,i)=>a.rotation.z=(i?1:-1)*2.2);b.c.traverse(m=>{if(m.isMesh){m.castShadow=false;m.material=m.material.clone();if(m.material.color)m.material.color.lerp(new T.Color(0x9fdcff),.42)}});q.add(b.g);q.position.set(X(e[1]),0,Z(e[2]));this.c.add(q);this.est[e[0]]=q}});Object.keys(this.est).forEach(n=>{if(!vi[n]){this.c.remove(this.est[n]);delete this.est[n]}});
     this.pt.forEach((p,i)=>{p.position.y+=((E.portas[i]?0:-3.2)-p.position.y)*Math.min(1,dt*11)});
     this.coisas(E.obj||[],t,dt);
     /* casa viva */
