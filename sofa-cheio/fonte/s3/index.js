@@ -8,6 +8,7 @@ import {Teatro} from './teatro.js';
 import {Olho} from './olho.js';
 import {Predio} from './predio.js';
 import {Portal} from './portal.js';
+import {Capa} from './capa.js';
 import {Golpe,DUR,GELOU} from './golpe.js';
 const V3=T.Vector3;
 function motor(canvas,alpha){const r=new T.WebGLRenderer({canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance',preserveDrawingBuffer:!!alpha});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;return r}
@@ -41,7 +42,7 @@ export class Palco{
   treme(f){this.trem=Math.max(this.trem,f)}
   /* e: {tela, natal, humor, pl:[{n,look,on,foc,mask,crown,pose}]} */
   sync(e){
-    this.e=e;const por=e.tela==='portal';if(this.po&&!por)this.po.sai();if(por){if(!this.po)this.po=new Portal(this);this.po.entra();this.po.sync(e.pl,e.mau||[]);this.modo='portal';this.cf.count=0;return}this.sala.tema(e.natal);const N=e.pl.length;const arena=e.tela==='cobra'||e.tela==='casa';this.sala.g.visible=!arena;
+    this.e=e;const por=e.tela==='portal'||e.tela==='capa',qp=e.tela==='capa'?'pc':'pp';if(this.po&&(!por||this.po!==this[qp]))this.po.sai();if(por){if(!this[qp])this[qp]=qp==='pc'?new Capa(this.c.environment):new Portal(this);this.po=this[qp];this.po.entra();this.po.sync(e.pl,e.mau||[]);this.modo='portal';this.cf.count=0;return}this.sala.tema(e.natal);const N=e.pl.length;const arena=e.tela==='cobra'||e.tela==='casa';this.sala.g.visible=!arena;
     if(e.tela==='cobra'&&!this.co){this.co=new Cobra3(this);this.c.add(this.co.g)}if(e.tela==='casa'&&!this.ca){this.ca=new Casa3(this);this.ca.PT=this.pts;this.c.add(this.ca.g)}if(this.co)this.co.g.visible=e.tela==='cobra';if(this.ca)this.ca.g.visible=e.tela==='casa';
     if(e.tela!==this.modo){this.modo=e.tela;this.corte=arena||this.eraArena||!this.jafoi;this.eraArena=arena;this.jafoi=true}
     if(!arena){this.sala.medida(N);const v={};e.pl.forEach((p,i)=>{v[p.n]=1;let b=this.bon[p.n];if(!b){b=this.bon[p.n]=new Boneco(p.look);b.g.position.set(this.sala.lugar(i,N),7,-.75);b.cai=1;b.vy=0;this.c.add(b.g)}b.vestir(p.look,!!p.mask,!!p.crown);b.idx=i;b.N=N;b.pl=p;b.g.visible=true});Object.keys(this.bon).forEach(n=>{if(!v[n]){this.c.remove(this.bon[n].g);delete this.bon[n]}})}
@@ -58,12 +59,13 @@ export class Palco{
     else if(nf===1){const x=this.sala.lugar(f,N),d=Math.max(13.4,dist(w+3,0)*.8);A.o.set(x*.6,d*.168+1,-1);A.p.set(x*.5,d*.16+1.6,d)}
     else{const d=dist(w+4.6,14.6);A.o.set(0,d*.2+1,-1);A.p.set(0,d*.2+1.3,d)}
   }
-  proj(v){const q=v.clone().project(this.e&&this.e.tela==='portal'?this.po.pr.cam:this.cam);return{x:(q.x+1)/2*this.w,y:(1-q.y)/2*this.h}}
-  cabeca(n){if(this.e.tela==='portal'){const v=this.po.cabeca(n);return v&&this.proj(v)}const b=this.bon[n];if(!b||!b.g.visible)return null;const p=b.g.position;return this.proj(new V3(p.x,p.y+2.15*b.g.scale.y+b.c.position.y,p.z))}
-  pe(n){if(this.e.tela==='portal'){const v=this.po.pe(n);return v&&this.proj(v)}const b=this.bon[n];if(!b)return null;if(b.pose!=='senta')return this.proj(new V3(b.g.position.x,-.1,b.g.position.z+.5));return this.proj(new V3(b.g.position.x,.72,.05))}
+  proj(v){const q=v.clone().project(this.e&&this.po&&this.po.on?this.po.pr.cam:this.cam);return{x:(q.x+1)/2*this.w,y:(1-q.y)/2*this.h}}
+  cabeca(n){if(this.po&&this.po.on){const v=this.po.cabeca(n);return v&&this.proj(v)}const b=this.bon[n];if(!b||!b.g.visible)return null;const p=b.g.position;return this.proj(new V3(p.x,p.y+2.15*b.g.scale.y+b.c.position.y,p.z))}
+  atras(n){return this.po&&this.po.on&&this.po.atras?this.po.atras(n):0}
+  pe(n){if(this.po&&this.po.on){const v=this.po.pe(n);return v&&this.proj(v)}const b=this.bon[n];if(!b)return null;if(b.pose!=='senta')return this.proj(new V3(b.g.position.x,-.1,b.g.position.z+.5));return this.proj(new V3(b.g.position.x,.72,.05))}
   quadro(t,dt,jogo){
     const e=this.e;if(!e)return;const T0=performance.now(),k=1-Math.exp(-dt*3.4);
-    if(e.tela==='portal'){const c=this.po.pr.cam;if(c.aspect!==this.w/this.h){c.aspect=this.w/this.h;c.updateProjectionMatrix()}this.po.quadro(t,dt,e.cap===undefined?-1:e.cap(),0,k=>this.aoCena&&this.aoCena(k));this.r.toneMappingExposure=this.po.exp;this.r.render(this.po.pr.c,c);this.mede(dt);return}
+    if(this.po&&this.po.on){const c=this.po.pr.cam;if(c.aspect!==this.w/this.h){c.aspect=this.w/this.h;c.updateProjectionMatrix()}this.po.quadro(t,dt,e.cap===undefined?-1:e.cap(),0,k=>this.aoCena&&this.aoCena(k));this.r.toneMappingExposure=this.po.exp;this.r.render(this.po.pr.c,c);this.mede(dt);return}
     if(this.corte){this.p.copy(this.alvo.p);this.o.copy(this.alvo.o);this.corte=false}else{this.p.lerp(this.alvo.p,k);this.o.lerp(this.alvo.o,k)}
     const s=t/1000;this.cam.position.copy(this.p);const ar=e.tela==='cobra'||e.tela==='casa';if(!ar){this.cam.position.x+=Math.sin(s*.19)*.35;this.cam.position.y+=Math.sin(s*.27)*.12}
     if(this.trem>0){this.trem=Math.max(0,this.trem-dt*2.4);const q=this.trem*this.trem*(ar?1.5:.4);this.cam.position.x+=(Math.random()-.5)*q;this.cam.position.y+=(Math.random()-.5)*q}this.cam.lookAt(this.o);
@@ -82,7 +84,7 @@ export class Palco{
     this.mede(dt)
   }
   mede(dt){
-    if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,[this.c,this._pr&&this._pr.c].forEach(c=>c&&c.traverse(m=>{if(m.material)m.material.needsUpdate=true}));this.tam(this.w,this.h);this.ms=20}}}
+    if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,[this.c,this._pr&&this._pr.c,this.pc&&this.pc.c].forEach(c=>c&&c.traverse(m=>{if(m.material)m.material.needsUpdate=true}));this.tam(this.w,this.h);this.ms=20}}}
   }
 }
 export {Boneco,T,Olho,Golpe};

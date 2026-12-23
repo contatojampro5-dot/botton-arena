@@ -2,12 +2,12 @@ import * as T from 'three';
 import {Boneco} from './boneco.js';
 import {esf,brilho,luzinha} from './cena.js';
 import {Fagulha} from './cobra.js';
-/* ===== A entrada do jogo: a família chegando no prédio, e o Geada espiando ===== */
+/* ===== A entrada do jogo: a família chegando no prédio, e o impostor espiando ===== */
 const AN=5.4,YF=AN*6,sua=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},V1=new T.Vector3();
 export class Portal{
   constructor(P){
     this.P=P;this.pr=P.predio();const g=this.g=new T.Group();this.b={};this.p=new T.Vector3();this.o=new T.Vector3();this.fg=new Fagulha(120);g.add(this.fg.m);
-    /* o Geada: só um vulto de olhos acesos */
+    /* o impostor: só um vulto de olhos acesos */
     const s=this.sb=new T.Group(),m=new T.MeshBasicMaterial({color:0x0a1a3c,fog:false}),ol=this.olm=new T.MeshBasicMaterial({color:0x9ff0ff,toneMapped:false,fog:false});const co=esf(1.25,m,0,1.45,0,30);co.scale.set(1,1.15,.9);co.castShadow=false;s.add(co);[-1,1].forEach(k=>{const c=new T.Mesh(new T.ConeGeometry(.3,1.1,7),m);c.position.set(k*.62,2.95,0);c.rotation.z=-k*.35;s.add(c);const o=esf(.25,ol,k*.44,1.75,1.0,16);o.scale.set(1,1.15,.4);o.castShadow=false;s.add(o);const br=esf(.3,m,k*.62,1.1,.5,12);s.add(br);const t=new T.Mesh(new T.BoxGeometry(.75,.22,.2),m);t.position.set(k*.44,2.08,1.16);t.rotation.z=k*.42;s.add(t)});[0,1,2].forEach(i=>{const c=new T.Mesh(new T.ConeGeometry(.2,.8+i%2*.5,6),m);c.position.set((i-1)*.36,3.05,0);s.add(c)});
     this.hal=new T.Sprite(new T.SpriteMaterial({map:brilho(),color:0x58c8ff,transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending,fog:false}));this.hal.scale.set(8,8,1);this.hal.position.set(0,1.7,-.6);s.add(this.hal);g.add(s);
     this.lz=[[-3.9,4.9,4.9],[3.9,4.9,4.9]].map((q,i)=>{const l=luzinha(0xffc060,5,q[0],q[1]-1,q[2]+.4,.55);g.add(l);return l});this.st='';
