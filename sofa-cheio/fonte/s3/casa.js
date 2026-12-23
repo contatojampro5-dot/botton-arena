@@ -161,7 +161,7 @@ export class Casa3{
   /* expulsão: a câmera sai para a rua */
   rua(P,j,g,t,dt,te){
     const vai=g.st==='fora'&&g.fora>=0;if((vai||(g.st==='reune'&&te>1.5))&&!this.pre){this.pre=new Predio(P.c.environment,P.e.natal);this.pre.cam.position.set(0,30,60);P.r.compile(this.pre.c,this.pre.cam)}
-    const at=vai&&te>TP.corte&&this.pre;if(at&&!this.px){this.pre.poe(j.ids.filter(n=>n===g.fora||!g.dead[n]),n=>j.quem(n),g.fora);this.pre.ini=false}if(!!at!==!!this.px&&P.aoRua)P.aoRua(!!at);this.px=at||null;if(at){this.pre.cam.aspect=P.cam.aspect;this.pre.cam.updateProjectionMatrix();this.pre.quadro(t,dt,te,g.sab.indexOf(g.fora)>=0,k=>P.aoCena&&P.aoCena(k))}
+    const at=vai&&te>TP.corte&&this.pre;if(at&&!this.px){this.pre.poe(j.ids.filter(n=>n===g.fora||!g.dead[n]),n=>j.quem(n),g.fora,g.cena);this.pre.ini=false}if(!!at!==!!this.px&&P.aoRua)P.aoRua(!!at);this.px=at||null;if(at){this.pre.cam.aspect=P.cam.aspect;this.pre.cam.updateProjectionMatrix();this.pre.quadro(t,dt,te,g.sab.indexOf(g.fora)>=0,k=>P.aoCena&&P.aoCena(k))}
   }
   nome(n){if(this.px)return null;const b=this.b[n];if(!b||!b.g.visible||b.g.scale.x<.01)return null;return[b.x,this.reu?3.7:4.6+(b.g.position.y||0),b.z]}
 }
