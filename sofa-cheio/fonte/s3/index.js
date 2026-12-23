@@ -6,6 +6,7 @@ import {Cobra3} from './cobra.js';
 import {Casa3} from './casa.js';
 import {Teatro} from './teatro.js';
 import {Olho} from './olho.js';
+import {Golpe,DUR} from './golpe.js';
 const V3=T.Vector3;
 function motor(canvas,alpha){const r=new T.WebGLRenderer({canvas,antialias:true,alpha:!!alpha,powerPreference:'high-performance',preserveDrawingBuffer:!!alpha});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;return r}
 function ambiente(r,cena){const p=new T.PMREMGenerator(r);cena.environment=p.fromScene(new RoomEnvironment(),.04).texture;p.dispose()}
@@ -77,4 +78,5 @@ export class Palco{
     if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,this.c.traverse(m=>{if(m.material)m.material.needsUpdate=true});this.tam(this.w,this.h);this.ms=20}}}
   }
 }
-export {Boneco,T,Olho};
+export {Boneco,T,Olho,Golpe};
+export const DUR_GOLPE=DUR;

@@ -2,6 +2,7 @@ import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Boneco,M,COR} from './boneco.js';
 import {vira} from './teatro.js';
+import {Golpe} from './golpe.js';
 import {cx,cil,esf,presente,tela,brilho} from './cena.js';
 import {Casa3,X,Z,ESC} from './casa.js';
 /* ===== O jogo na mão: câmera própria, e só se vê o que o personagem enxerga ===== */
@@ -46,7 +47,7 @@ export class Olho{
   boneco(n,look,fan){let b=this.b[n];if(!b){b=this.b[n]=new Boneco(look);b.som=this.sombra();b.g.add(b.som);b.g.scale.setScalar(1.55);this.c.add(b.g);b.novo=true}const k=look.join()+fan;if(b.kk!==k){b.kk=k;b.k='';b.vestir(look,false,false);b.c.traverse(m=>{if(m.isMesh){m.castShadow=false;if(fan){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.42}}});b.som.visible=!fan;if(!fan){b.g.updateMatrixWorld(true);contorna(b)}}return b}
   /* E: {eu,look,out:{n:{x,y,dx,dy,b,fan,look}},est:[[n,x,y,look]],R,portas,apag,fogo,quer,W} */
   quadro(t,dt,E){
-    if(!this.tam())return;const s=t/1000,ca=this.ca,ex=X(E.eu.x),ez=Z(E.eu.y),fan=E.eu.fan;
+    if(!this.tam())return;if(this.at){const g=this.gp;if(this.g0<0){this.g0++;this.g1=t}const f=g.quadro(t,dt,this.w/this.h,this.toca,(t-this.g1)/1000);this.r.shadowMap.needsUpdate=true;this.r.render(g.c,g.cam);if(f)this.para();return}const s=t/1000,ca=this.ca,ex=X(E.eu.x),ez=Z(E.eu.y),fan=E.eu.fan;
     this.R+=((fan?60:E.R)-this.R)*Math.min(1,dt*(E.apag?5:2.5));this.U.vpR.value=this.R;this.U.vpP.value.set(ex,ez);this.U.vpE.value=E.apag?.35:1;if(fan){if(!this.lim){for(let i=0;i<NR*4;i++)this.dados[i]=255;this.tx.needsUpdate=true;this.lim=true}}else{this.lim=false;this.raios(ex,ez,E.W)}
     const poe=(n,x,z,dx,dy,b0,look,fn,liso)=>{const b=this.boneco(n,look,fn),v=Math.hypot(dx,dy);if(b.novo||Math.hypot(b.g.position.x-x,b.g.position.z-z)>7){b.g.position.set(x,0,z);b.novo=false}else{const k=liso?1:1-Math.exp(-dt*12);b.g.position.x+=(x-b.g.position.x)*k;b.g.position.z+=(z-b.g.position.z)*k}b.vel=b0?0:v;if(v>.1)b.dir=Math.atan2(dx,dy);else b.dir*=1-Math.min(1,dt*3);let dg=(((b.dir||0)-b.g.rotation.y+Math.PI)%TAU+TAU)%TAU-Math.PI;b.g.rotation.y+=dg*(1-Math.exp(-dt*12));b.g.position.y=fn?.5+Math.sin(s*2.4+n)*.18:0;b.pose='pe';const hu=E.hum&&E.hum[n];if(hu&&!fn){b.humor=hu.h;if(hu.a)vira(b,X(hu.a[0])-b.g.position.x,Z(hu.a[1])-b.g.position.z);else if(hu.h==='inocente'){b.mira=(n%2?.5:-.5);b.miraY=.06}else b.mira=null;if(hu.pula)b.saltar(.8)}else{b.humor='neutro';b.mira=null}b.anima(dt,t);b.c.rotation.z=b0?Math.sin(s*11)*.05:0;b.uso=t;b.oc=b0};
     poe(-9,ex,ez,E.eu.dx,E.eu.dy,E.eu.b,E.look,fan,true);Object.keys(E.out).forEach(n=>{const o=E.out[n];if(o.look)poe(+n,X(o.x),Z(o.y),o.dx,o.dy,o.b,o.look,o.fan)});
@@ -66,6 +67,9 @@ export class Olho{
   coisas(L,t,dt){const O=this.ob||(this.ob={}),vi={};L.forEach(o=>{vi[o.i]=1;let m=O[o.i];if(!m){m=O[o.i]=new T.Group();m.c=FAZ[o.tp](o.r);m.add(m.c);m.c.traverse(k=>{if(k.isMesh){k.material=this.olha(k.material.clone());k.castShadow=false}});m.updateMatrixWorld(true);contorna({c:m.c});m.som=this.sombra();m.som.scale.setScalar(o.r*.75);m.add(m.som);m.ex=new T.Vector3();this.c.add(m);m.position.set(X(o.x),0,Z(o.y))}
       const x=X(o.x),z=Z(o.y),dx=x-m.position.x,dz=z-m.position.z,d=Math.hypot(dx,dz);m.position.x=x;m.position.z=z;m.c.position.y=o.r+.1+o.h;m.som.material.opacity=.62;m.som.scale.setScalar(o.r*.75*Math.max(.5,1-o.h*.12));if(d>.0005&&d<4){if(RODA[o.tp]){m.ex.set(dz/d,0,-dx/d);m.c.rotateOnWorldAxis(m.ex,d/o.r)}else{m.c.rotation.y+=d*.55*(o.i%2?1:-1);m.c.rotation.z=Math.sin(t*.02)*Math.min(.3,d*1.2)}}else if(!RODA[o.tp])m.c.rotation.z*=.85});
     Object.keys(O).forEach(i=>{if(!vi[i]){this.c.remove(O[i]);delete O[i]}})}
+  /* a cena do golpe toma a tela inteira */
+  golpe(k,v,c){if(!this.gp){this.gp=new Golpe(this.c.environment)}this.gp.poe(k,v,c,false);this.g0=-2;this.at=true}
+  para(){if(!this.at)return;this.at=false;this.ini=false;this.quadroLimpo=true;this.r.shadowMap.needsUpdate=true}
   ponto(x,y){const v=this.v3.set(X(x),.8,Z(y)).project(this.cam);return v.z>1?null:[(v.x+1)/2*this.w,(1-v.y)/2*this.h]}
   tela(n){const b=this.b[n];if(!b)return null;const v=this.v3.set(b.g.position.x,3.75+b.g.position.y,b.g.position.z).project(this.cam);return[(v.x+1)/2*this.w,(1-v.y)/2*this.h]}
   feito(i){const o=this.ca.pts[i];if(o)this.ca.fg.solta(o.position.x,2,o.position.z,[0xffcb35,0xffffff,0x3ddc84],22,7,1.4)}

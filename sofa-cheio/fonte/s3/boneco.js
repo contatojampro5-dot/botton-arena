@@ -95,6 +95,7 @@ export class Boneco{
     nova('medo',g=>{const m=chapa(s=>{s.moveTo(-.2,.05);s.lineTo(.2,.05);s.lineTo(.2,-.1);s.lineTo(-.2,-.1)},.02,P);g.add(m);for(let i=0;i<5;i++){const d=new T.Mesh(new T.BoxGeometry(.062,.055,.03),B);d.position.set(-.148+i*.074,.012,.03);const e=d.clone();e.position.y=-.062;g.add(d,e)}});
     nova('desconf',g=>{const a=CAP(.034,.2,P,0,-.02,0);a.rotation.z=Math.PI/2-.3;g.add(a)});
     nova('feliz',g=>{const m=chapa(s=>{s.moveTo(-.2,.06);s.lineTo(.2,.06);s.quadraticCurveTo(.19,-.2,0,-.21);s.quadraticCurveTo(-.19,-.2,-.2,.06)},.02,P);const d=new T.Mesh(new T.BoxGeometry(.3,.05,.03),B);d.position.set(0,.025,.03);g.add(m,d,E(.085,ve,0,-.12,.035,1.1,.6,.3))});
+    nova('mau',g=>{const m=chapa(s=>{s.moveTo(-.27,.09);s.quadraticCurveTo(0,-.05,.27,.09);s.quadraticCurveTo(.2,-.17,0,-.18);s.quadraticCurveTo(-.2,-.17,-.27,.09)},.02,P);g.add(m);for(let i=0;i<5;i++){const x=-.15+i*.075;const d=new T.Mesh(new T.BoxGeometry(.064,.075,.03),B);d.position.set(x,-.045+x*x*1.4,.035);g.add(d)}});
     nova('inocente',g=>{g.add(TO(.055,.03,P,Math.PI*2,.03,-.02,0))});
     this.bX=alt;this.gota=E(.075,M(0x9fe0ff,{roughness:.05,envMapIntensity:1.6}),.5,.42,frente(f,.44,.3)+.06,.8,1.25,.6,12);this.gota.visible=false;R.add(this.gota);this.hum='';this.v={e:1,p:1,l:0,s:0,a:0,j:0,y:0};
     [-1,1].forEach(s=>{const x=s*.46,y=.0;const b=E(.1,M(0xff7f8f,{transparent:true,opacity:.38,roughness:.8}),x,y,frente(f,x,y)-.015,1,.75,.35,16);b.rotation.y=s*.55;R.add(b)});
@@ -107,12 +108,12 @@ export class Boneco{
   saltar(f=1){this.pulo=1;this.pf=f}
   /* rosto e corpo reagindo. humor: neutro, desconf, medo, susto, inocente; mira: para onde olha (ângulo no mundo) */
   sente(dt,t,tr,rx,rz){
-    const h=(!this.humor||this.humor==='neutro')&&this.pose==='festa'?'feliz':this.humor||'neutro',v=this.v,A={neutro:[1,1,0],desconf:[1,.9,1],medo:[1.22,.55,0],susto:[1.62,.42,0],inocente:[1.05,.95,0],feliz:[1.08,1.05,0]}[h];
+    const h=(!this.humor||this.humor==='neutro')&&this.pose==='festa'?'feliz':this.humor||'neutro',v=this.v,A={neutro:[1,1,0],desconf:[1,.9,1],medo:[1.22,.55,0],susto:[1.62,.42,0],inocente:[1.05,.95,0],feliz:[1.08,1.05,0],mau:[1.06,.72,.62]}[h];
     if(this.hum!==h){this.hum=h;const n=h==='neutro';Object.keys(this.bX).forEach(k=>this.bX[k].visible=k===h);this.boca.visible=n;this.sob.forEach(b=>b.visible=!n);this.lidP.forEach(b=>b.visible=n);if(this.alt){const m=n||h==='feliz';this.alt.forEach(b=>b.visible=m);this.oG.forEach(g=>g.visible=!m)}}
     const q=dt<=.011&&this.ja?1:1-Math.exp(-dt*(h==='susto'?26:12));v.e+=(A[0]-v.e)*q;v.p+=(A[1]-v.p)*q;v.l+=(A[2]-v.l)*q;
     let d=0;if(this.mira!==null&&this.mira!==undefined){d=((this.mira-this.g.rotation.y+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;d=Math.max(-1,Math.min(1,d))}v.y+=(d-v.y)*(1-Math.exp(-dt*(h==='susto'?20:9)));
     this.oG.forEach(g=>{g.scale.setScalar(v.e);g.pu.scale.setScalar(v.p);g.pu.position.z=g.r*.7*(1-v.p);g.li.visible=v.l>.08&&!(this.lidP.length&&this.hum==='neutro');g.li.rotation.set(-1.1+v.l*1.25,0,-Math.sign(g.x0||1)*.16*v.l)});
-    const S=this.sob;if(h!=='neutro'){const w=Math.sin(t*(h==='medo'?26:3))*(h==='medo'?.02:.008);[0,1].forEach(i=>{const s=i?1:-1,b=S[i];let y=0,r=0;if(h==='desconf'){const alto=(v.y>=0?1:0)===i;y=alto?.1:-.035;r=alto?s*-.12:s*.42}else if(h==='medo'){y=.09;r=-s*.42}else if(h==='susto'){y=.24;r=-s*.2}else{y=.12;r=-s*.1}b.position.y+=(b.y0+y+w-b.position.y)*q;b.rotation.z+=(Math.PI/2+r-b.rotation.z)*q})}
+    const S=this.sob;if(h!=='neutro'){const w=Math.sin(t*(h==='medo'?26:3))*(h==='medo'?.02:.008);[0,1].forEach(i=>{const s=i?1:-1,b=S[i];let y=0,r=0;if(h==='desconf'){const alto=(v.y>=0?1:0)===i;y=alto?.1:-.035;r=alto?s*-.12:s*.42}else if(h==='mau'){y=-.05;r=s*.62}else if(h==='medo'){y=.09;r=-s*.42}else if(h==='susto'){y=.24;r=-s*.2}else{y=.12;r=-s*.1}b.position.y+=(b.y0+y+w-b.position.y)*q;b.rotation.z+=(Math.PI/2+r-b.rotation.z)*q})}
     if(h==='medo'){this.bX.medo.position.x=Math.sin(t*44)*.014;this.bX.medo.scale.y=1+Math.sin(t*38)*.14}if(h==='susto')this.bX.susto.scale.y=1+Math.sin(t*30)*.09;
     const g=this.gota;g.visible=h==='medo';if(g.visible){const k=(t*.8)%1;g.position.y=.46-k*.42;g.scale.y=1.25+k*.4}
     if(this.ace){const ac=this.look[4];let y=0;if(h==='susto')y=ac===2||ac===12?.4:[1,4,9,11,13,15].includes(ac)?.3:0;else if(ac===12)y=h==='desconf'?-.2:h==='medo'?.3:0;v.j+=(y-v.j)*q;this.ace.position.y=v.j}
