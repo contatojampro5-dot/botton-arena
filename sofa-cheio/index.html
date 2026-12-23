@@ -3495,7 +3495,7 @@ function startTV(){
         if(v===98){if(g.fogo&&viv&&perto(POSTOS[0][0],POSTOS[0][1],6.5)){g.fogo=0;g.cd=ag+20000;SOM.toca("agua");nota0(g,"O fogo foi apagado","bom")}return}
         const t=g.t[n].find(t=>t.s===v&&!t.ok);if(t&&perto(POSTOS[v][0],POSTOS[v][1],7)){t.ok=1;if(!s){SOM.toca("tarefa");nota0(g,"Mais uma tarefa pronta","bom")}}return
       }
-      if(a==="denuncia"&&viv){const e=g.est.find(e=>this.enxerga(g,n,e.x,e.y,8,W));if(e){g.ult=e.n;g.quem=n;g.onde=salaDe(e.x,e.y);g.rest=Math.max(60,left());g.conh[e.n]=1;g.st="achou";g.fogo=0;g.apag=0;SOM.toca("susto");if(P3)P3.treme(.6);go("jogo",6)}return}
+      if(a==="denuncia"&&viv){const e=g.est.find(e=>this.enxerga(g,n,e.x,e.y,8,W));if(e){g.ult=e.n;g.quem=n;{const WB=PAREDES.concat(MOVEIS),l=(q[0]<e.x?[-3.4,3.4]:[3.4,-3.4]).find(d=>[.35,.7,1].every(k=>!WB.some(w=>bate(e.x+d*k/MX,e.y+.8/MY,w,.9)))&&e.x+d/MX>1&&e.x+d/MX<LX-1);g.lado=l===undefined?0:l}g.onde=salaDe(e.x,e.y);g.rest=Math.max(60,left());g.conh[e.n]=1;g.st="achou";g.fogo=0;g.apag=0;SOM.toca("susto");if(P3)P3.treme(.6);go("jogo",6)}return}
       if(a==="chama"&&viv&&!g.cha[n]&&!g.fogo&&!g.apag&&ag>=g.cr){g.cha[n]=1;g.rest=Math.max(60,left());this.reune(g,p.name+" chamou uma reunião!");return}
       if(a==="cura"&&g.papel[n]==="medico"&&viv&&!g.usou[n]){const i=g.est.findIndex(e=>perto(e.x,e.y,5.5));if(i>=0){const e=g.est.splice(i,1)[0];g.usou[n]=1;g.dead[e.n]=0;g.pos[e.n]=[e.x,e.y,0,0,0];g.ep++;S.r.in.forEach(k=>{});SOM.toca("cura");nota0(g,"O médico salvou alguém!","bom")}return}
       if(a==="radar"&&g.papel[n]==="vigia"&&viv&&ag>=(g.rd[n]||0)){g.rd[n]=ag+35000;g.ra={n:n,at:ag+5000};return}
