@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {Boneco,M,COR} from './boneco.js';
-import {cil,esf,cx,arvore,tela,floco,brilho} from './cena.js';
+import {FINO,cil,esf,cx,arvore,tela,floco,brilho} from './cena.js';
 const O=new T.Object3D(),K=new T.Color();
 /* faíscas compartilhadas */
 export class Fagulha{
@@ -19,7 +19,7 @@ export class Cobra3{
   }
   tema(n){
     if(this.nt===n)return;this.nt=n;const c=this.cen;while(c.children.length)c.remove(c.children[0]);const W=this.CW,H=this.CH;
-    const tx=tela(1024,1024,(q)=>{q.fillStyle=n?'#cfe0f4':'#7cc653';q.fillRect(0,0,1024,1024);for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2){q.fillStyle=n?'rgba(110,155,215,.24)':'rgba(50,130,40,.16)';q.fillRect(i*128,j*128,128,128)}for(let i=0;i<260;i++){const x=i*397%1024,y=i*631%1024;q.fillStyle=n?'rgba(255,255,255,.85)':i%5?'rgba(60,140,45,.4)':'#fff3a8';if(n||i%5===0){q.beginPath();q.arc(x,y,n?2.4+i%3:4,0,7);q.fill()}else{q.beginPath();q.moveTo(x,y);q.lineTo(x+4,y-13);q.lineTo(x+8,y);q.fill()}}},4,2.2);
+    const tx=tela(1024,1024,(q)=>{q.fillStyle=n?'#cfe0f4':'#7cc653';q.fillRect(0,0,1024,1024);for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2){q.fillStyle=n?'rgba(110,155,215,.24)':'rgba(50,130,40,.16)';q.fillRect(i*128,j*128,128,128)}for(let i=0;i<260;i++){const x=i*397%1024,y=i*631%1024;q.fillStyle=n?'rgba(255,255,255,.85)':i%5?'rgba(60,140,45,.4)':'#fff3a8';if(n||i%5===0){q.beginPath();q.arc(x,y,n?2.4+i%3:4,0,7);q.fill()}else{q.beginPath();q.moveTo(x,y);q.lineTo(x+4,y-13);q.lineTo(x+8,y);q.fill()}}},4,2.2,FINO.k);
     const ch=new T.Mesh(new T.PlaneGeometry(W+3,H+3),new T.MeshStandardMaterial({map:tx,roughness:n?.75:.95,envMapIntensity:.35}));ch.rotation.x=-Math.PI/2;ch.receiveShadow=true;c.add(ch);
     const fo=new T.Mesh(new T.PlaneGeometry(220,160),M(n?0xa9c6e8:0x5fae45,{roughness:1}));fo.rotation.x=-Math.PI/2;fo.position.y=-.35;fo.receiveShadow=true;c.add(fo);
     /* cerca: bengalas de doce ou toras */

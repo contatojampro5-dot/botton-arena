@@ -1,7 +1,8 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Boneco} from './boneco.js';
-import {Sala} from './cena.js';
+import {Sala,FINO} from './cena.js';
+import {Regente} from './regente.js';
 import {Cobra3} from './cobra.js';
 import {Casa3} from './casa.js';
 import {Teatro} from './teatro.js';
@@ -30,12 +31,12 @@ export function vitrine(canvas,look){
 /* ===== Palco da TV ===== */
 export class Palco{
   constructor(canvas){
-    this.r=motor(canvas);this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap;this.c=new T.Scene();ambiente(this.r,this.c);this.cam=new T.PerspectiveCamera(32,16/9,.1,400);
+    this.r=motor(canvas);FINO.k=2;FINO.a=Math.min(16,this.r.capabilities.getMaxAnisotropy());this.q=new Regente(this.r);this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap;this.c=new T.Scene();ambiente(this.r,this.c);this.cam=new T.PerspectiveCamera(32,16/9,.1,400);
     this.sol=new T.DirectionalLight(0xffe6c4,2.6);this.sol.castShadow=true;this.sol.shadow.mapSize.set(2048,2048);this.sol.shadow.bias=-.0004;this.sol.shadow.normalBias=.03;this.contra=new T.DirectionalLight(0x9ec5ff,.9);this.hemi=new T.HemisphereLight(0xfff4e2,0x9c6a48,.95);this.foco=new T.SpotLight(0xfff0c8,0,60,.27,.55,.6);this.foco.position.set(0,13,7);this.c.add(this.sol,this.sol.target,this.contra,this.hemi,this.foco,this.foco.target);
-    this.sala=new Sala();this.c.add(this.sala.g);this.bon={};this.modo='';this.alvo={p:new V3(0,4,16),o:new V3(0,2.4,0)};this.p=this.alvo.p.clone();this.o=this.alvo.o.clone();this.luz={sol:1,hemi:1,abaj:.7,pisca:1,env:1};this.al=Object.assign({},this.luz);this.trem=0;this.esc=1;this.ms=16;this.nq=0;
+    this.sala=new Sala();this.c.add(this.sala.g);this.bon={};this.modo='';this.alvo={p:new V3(0,4,16),o:new V3(0,2.4,0)};this.p=this.alvo.p.clone();this.o=this.alvo.o.clone();this.luz={sol:1,hemi:1,abaj:.7,pisca:1,env:1};this.al=Object.assign({},this.luz);this.trem=0;
     this.cf=new T.InstancedMesh(new T.PlaneGeometry(.2,.32),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.6}),220);this.cf.count=0;this.cf.frustumCulled=false;this.c.add(this.cf);this.cfd=[];this.tam(innerWidth,innerHeight)
   }
-  tam(w,h){this.w=w;this.h=h;this.r.setPixelRatio(1);const e=Math.min(1,1920/w)*this.esc;this.r.setSize(Math.round(w*e),Math.round(h*e),false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
+  tam(w,h){this.w=w;this.h=h;this.q.tam(w,h);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
   predio(){return this._pr||(this._pr=new Predio(this.c.environment,true))}
   festa(){const C=[0xffc93c,0xff5a5f,0x3d86ff,0x10b98a,0xffffff].map(c=>new T.Color(c));this.cfd=[];for(let i=0;i<220;i++){this.cfd.push({x:(Math.random()-.5)*20,y:8+Math.random()*9,z:Math.random()*5-1,r:Math.random()*6,v:1.6+Math.random()*1.6,g:2+Math.random()*4});this.cf.setColorAt(i,C[i%5])}this.cf.instanceColor.needsUpdate=true;this.cf.count=220}
   ceu(n,b){const k=b?'b':n?'n':'d';return(this.cs||(this.cs={b:new T.Color(0x02030a),n:new T.Color(0x24376e),d:new T.Color(0xa5dcf7)}))[k]}
@@ -65,7 +66,7 @@ export class Palco{
   pe(n){if(this.po&&this.po.on){const v=this.po.pe(n);return v&&this.proj(v)}const b=this.bon[n];if(!b)return null;if(b.pose!=='senta')return this.proj(new V3(b.g.position.x,-.1,b.g.position.z+.5));return this.proj(new V3(b.g.position.x,.72,.05))}
   quadro(t,dt,jogo){
     const e=this.e;if(!e)return;const T0=performance.now(),k=1-Math.exp(-dt*3.4);
-    if(this.po&&this.po.on){const c=this.po.pr.cam;if(c.aspect!==this.w/this.h){c.aspect=this.w/this.h;c.updateProjectionMatrix()}this.po.quadro(t,dt,e.cap===undefined?-1:e.cap(),0,k=>this.aoCena&&this.aoCena(k));this.r.toneMappingExposure=this.po.exp;this.r.render(this.po.pr.c,c);this.mede(dt);return}
+    if(this.po&&this.po.on){const c=this.po.pr.cam;if(c.aspect!==this.w/this.h){c.aspect=this.w/this.h;c.updateProjectionMatrix()}this.po.quadro(t,dt,e.cap===undefined?-1:e.cap(),0,k=>this.aoCena&&this.aoCena(k));this.r.toneMappingExposure=this.po.exp;this.q.pinta(this.po.pr.c,c,false);return}
     if(this.corte){this.p.copy(this.alvo.p);this.o.copy(this.alvo.o);this.corte=false}else{this.p.lerp(this.alvo.p,k);this.o.lerp(this.alvo.o,k)}
     const s=t/1000;this.cam.position.copy(this.p);const ar=e.tela==='cobra'||e.tela==='casa';if(!ar){this.cam.position.x+=Math.sin(s*.19)*.35;this.cam.position.y+=Math.sin(s*.27)*.12}
     if(this.trem>0){this.trem=Math.max(0,this.trem-dt*2.4);const q=this.trem*this.trem*(ar?1.5:.4);this.cam.position.x+=(Math.random()-.5)*q;this.cam.position.y+=(Math.random()-.5)*q}this.cam.lookAt(this.o);
@@ -79,12 +80,7 @@ export class Palco{
       const um=e.pl.filter(p=>p.foc).length===1;this.foco.intensity+=((um&&fx?85:0)-this.foco.intensity)*k;if(fx){this.foco.position.set(fx.x*.8,12.5,8);this.foco.target.position.set(fx.x,1,fx.z)}
     }else{this.foco.intensity=0;const a=e.tela==='cobra'?this.co:this.ca;a.quadro(t,dt,jogo,this)}
     if(this.cf.count){const o=this.ob||(this.ob=new T.Object3D());let v=0;this.cfd.forEach((q,i)=>{q.y-=q.v*dt;q.r+=q.g*dt;o.position.set(q.x+Math.sin(q.r)*.3,q.y,q.z);o.rotation.set(q.r,q.r*.7,0);o.updateMatrix();this.cf.setMatrixAt(i,o.matrix);if(q.y>-1)v++});this.cf.instanceMatrix.needsUpdate=true;if(!v)this.cf.count=0}
-    const px=e.tela==='casa'&&this.ca.px;if(!px&&this.ca&&this.ca.px===undefined)this.ca.px=null;if(e.tela!=='casa'&&this.ca&&this.ca.px){this.ca.px=null;if(this.aoRua)this.aoRua(false)}if(px){this.r.toneMappingExposure=1;this.r.render(px.c,px.cam)}else this.r.render(this.c,this.cam);
-    /* TV fraca: reduz resolução e sombras até ficar fluido */
-    this.mede(dt)
-  }
-  mede(dt){
-    if(dt>0){this.ms+=(dt*1000-this.ms)*.03;if(++this.nq>90&&!window.SEM_AJUSTE){this.nq=0;if(this.ms>30&&this.esc>.5){this.esc-=.17;if(this.esc<.7)this.r.shadowMap.enabled=false,[this.c,this._pr&&this._pr.c,this.pc&&this.pc.c].forEach(c=>c&&c.traverse(m=>{if(m.material)m.material.needsUpdate=true}));this.tam(this.w,this.h);this.ms=20}}}
+    const px=e.tela==='casa'&&this.ca.px;if(!px&&this.ca&&this.ca.px===undefined)this.ca.px=null;if(e.tela!=='casa'&&this.ca&&this.ca.px){this.ca.px=null;if(this.aoRua)this.aoRua(false)}if(px){this.r.toneMappingExposure=1;this.q.pinta(px.c,px.cam,false)}else this.q.pinta(this.c,this.cam,e.tela==='cobra');
   }
 }
 export {Boneco,T,Olho,Golpe};
