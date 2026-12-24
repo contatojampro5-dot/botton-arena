@@ -1314,7 +1314,7 @@ paint(c){c.fillStyle=S.natal?"#3b1019":"#26304f";c.fillRect(0,0,AW,AH);const z=(
   window.NA_TV=true;let im=-1,tvE="";setInterval(()=>{if(!P3)return;if(im!==S.cfg.im){im=S.cfg.im;P3.q.escolhe(im)}const e=P3.q.estado();if(S.phase==="lobby"&&e!==tvE){tvE=e;push()}},2500);
   let ult=0,cvw=0;
   (function laco(t){
-    requestAnimationFrame(laco);const real=Math.min(.25,(t-ult)/1000||0),dt=Math.min(.05,real);ult=t;const j=S.phase==="jogo"&&emJogo(),a3=P3&&j&&(S.r.g.id==="cobra"||S.r.g.id==="apagao");
+    requestAnimationFrame(laco);if(P3&&P3.q.pula())return;const real=Math.min(.25,(t-ult)/1000||0),dt=Math.min(.05,real);ult=t;const j=S.phase==="jogo"&&emJogo(),a3=P3&&j&&(S.r.g.id==="cobra"||S.r.g.id==="apagao");
     if(a3){/* TV lenta: o tempo do jogo continua certo */if(j.step)for(let k=real;k>.001;k-=.05)j.step(Math.min(k,.05));const g=G();if(!g)return;if(P3.e)P3.quadro(t,dt,S.phase!=="jogo"||!g?null:g.id==="cobra"?{g:g,TR:TR,quem:quem}:{g:g,ids:S.r.in,quem:P});posiciona();return}
     if(P3&&P3.e){P3.quadro(t,dt,null);posiciona()}
     if(!j||!j.paint)return;

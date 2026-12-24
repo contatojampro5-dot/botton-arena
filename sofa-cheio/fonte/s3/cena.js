@@ -21,7 +21,7 @@ export function arvore(h=4.6){
   g.scale.setScalar(k);g.userData.lz=lz;return g;
 }
 export function presente(w,h,c1,c2){const g=new T.Group(),m=M(c1,{roughness:.55}),f=M(c2,{roughness:.4});g.add(cx(w,h,w,m,0,h/2,0,.05));g.add(cx(w*.16,h+.015,w+.015,f,0,h/2,0,.01));g.add(cx(w+.015,h+.015,w*.16,f,0,h/2,0,.01));[-1,1].forEach(s=>{const t=new T.Mesh(new T.TorusGeometry(w*.15,w*.045,10,20),f);t.position.set(s*w*.15,h+w*.1,0);t.rotation.set(.3,s*.6,s*.6);t.castShadow=true;g.add(t)});return g}
-export function floco(n,w,h,d){const p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*w;p[i*3+1]=Math.random()*h;p[i*3+2]=(Math.random()-.5)*d}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const e=new T.Points(g,new T.PointsMaterial({map:brilho(),color:0xffffff,size:.16,transparent:true,opacity:.9,depthWrite:false}));e.userData={h,n};e.anima=dt=>{for(let i=0;i<n;i++){let y=p[i*3+1]-dt*(.7+i%5*.14);p[i*3]+=Math.sin(y*2+i)*dt*.2;if(y<0)y=h;p[i*3+1]=y}g.attributes.position.needsUpdate=true};return e}
+export function floco(n,w,h,d){const p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*w;p[i*3+1]=Math.random()*h;p[i*3+2]=(Math.random()-.5)*d}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const e=new T.Points(g,new T.PointsMaterial({map:brilho(),color:0xffffff,size:.16,transparent:true,opacity:.9,depthWrite:false}));e.userData={h,n,vivo:1};e.anima=dt=>{for(let i=0;i<n;i++){let y=p[i*3+1]-dt*(.7+i%5*.14);p[i*3]+=Math.sin(y*2+i)*dt*.2;if(y<0)y=h;p[i*3+1]=y}g.attributes.position.needsUpdate=true};return e}
 
 /* ===== A sala ===== */
 export class Sala{
@@ -61,5 +61,5 @@ export class Sala{
     if(this.arv){this.arv.position.set(lado+2.5,0,-1.7);this.pre.position.set(lado+2.4,0,.2)}this.lum.position.set(-(lado+1.7),0,-1.9);this.jan.position.x=-(lado+4.6);if(this.qd){this.qd[0].position.x=-Math.max(3.4,lado*.55);this.qd[1].position.x=Math.max(3.2,lado*.5)}
   }
   lugar(i,n){return -((n-1)/2)*1.72+i*1.72}
-  anima(dt,t,luz){this.anim.forEach(a=>a.anima(dt));this.lz.forEach(l=>{l.material.opacity=(.35+.5*(.5+.5*Math.sin(t*2.6+l.userData.f)))*(luz.pisca)});if(this.cup){this.cup.material.emissiveIntensity=luz.abaj;this.hal.material.opacity=luz.abaj*.5}}
+  anima(dt,t,luz){this.anim.forEach(a=>a.anima(dt));if(!this.fixo)this.lz.forEach(l=>{l.material.opacity=(.35+.5*(.5+.5*Math.sin(t*2.6+l.userData.f)))*(luz.pisca)});if(this.cup){this.cup.material.emissiveIntensity=luz.abaj;this.hal.material.opacity=luz.abaj*.5}}
 }

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {funde} from './regente.js';
 import {Boneco,M,COR} from './boneco.js';
 import {cx,cil,esf,tela,brilho,luzinha,arvore,floco,COLUZ} from './cena.js';
 import {Fagulha} from './cobra.js';
@@ -46,6 +47,7 @@ export class Predio{
     /* paraquedas */
     this.pq=new T.Group();this.cp=new T.Mesh(new T.SphereGeometry(3.7,40,14,0,Math.PI*2,0,1.3),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.75}));this.cp.scale.y=.78;this.cp.position.y=3.6;this.cp.castShadow=true;this.pq.add(this.cp);this.txs=[this.pano(true),this.pano(false)];this.cb=new T.Group();for(let i=0;i<10;i++){const a=i/10*6.2832,p=new T.Vector3(Math.cos(a)*3.55,4.35,Math.sin(a)*3.55),l=p.length()-.4,m=cil(.03,.03,l,M(0xf7f1e4));m.castShadow=false;m.position.copy(p).multiplyScalar(.5).add(new T.Vector3(0,.4,0));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(p.x,p.y-.8,p.z).normalize());this.cb.add(m)}this.pq.add(this.cb);c.add(this.pq);
     this.fg=new Fagulha(150);c.add(this.fg.m);this.gt={};
+    {const ex=new Set();Object.keys(this).forEach(k=>{const v=this[k];(Array.isArray(v)?v:[v]).forEach(o=>o&&o.isObject3D&&o!==c&&ex.add(o))});funde(c,ex)}
   }
   /* o próprio paraquedas conta quem era: gelo ou inocente */
   pano(mau){return tela(1024,256,(q,w,h)=>{const A=mau?['#1d5fae','#e9f6ff']:['#fff6e0','#ffc93c'];for(let i=0;i<16;i++){q.fillStyle=A[i%2];q.fillRect(i*w/16,0,w/16+1,h)}q.fillStyle=mau?'#0d3a78':'#e0263b';q.fillRect(0,h-26,w,26);for(let k=0;k<4;k++){const x=k*w/4+w/4*0+0,y=h*.6;q.save();q.translate((x+w/4)%w,y);q.scale(1.15,.72);q.beginPath();q.arc(0,0,74,0,7);q.fillStyle=mau?'#0d3a78':'#fff';q.fill();if(mau){q.strokeStyle='#dff4ff';q.lineWidth=11;q.lineCap='round';for(let i=0;i<6;i++){q.save();q.rotate(i*Math.PI/3);q.beginPath();q.moveTo(0,0);q.lineTo(0,-56);q.moveTo(-16,-46);q.lineTo(0,-31);q.lineTo(16,-46);q.stroke();q.restore()}}else{q.fillStyle='#e0263b';q.beginPath();q.moveTo(0,48);q.bezierCurveTo(-78,-6,-42,-58,0,-22);q.bezierCurveTo(42,-58,78,-6,0,48);q.fill();q.strokeStyle='#ffc93c';q.lineWidth=9;q.beginPath();q.ellipse(0,-54,36,10,0,0,7);q.stroke()}q.restore()}})}

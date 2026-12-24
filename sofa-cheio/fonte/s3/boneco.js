@@ -3,6 +3,8 @@ import * as T from 'three';
 export const COR=[0xff5578,0x3d86ff,0x10b98a,0xff8a3a,0x9f6cf0,0x12b4d4,0xd8473a,0x7dbb35,0xf069bd,0x9a6b45,0xfff0cf,0x74879a];
 const esc=(c,k)=>new T.Color(c).multiplyScalar(k);
 const mats={};
+/* na TV, as peças do acessório viram uma malha só */
+export const JUNTA={f:null};
 export const M=(c,o={})=>{const k=c+JSON.stringify(o);return mats[k]||(mats[k]=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.42,metalness:0,envMapIntensity:.55},o)))};
 const PRETO=()=>M(0x17130f,{roughness:.22,envMapIntensity:.9}),BRANCO=()=>M(0xffffff,{roughness:.28}),OURO=()=>M(0xffc42e,{roughness:.3,metalness:.35,envMapIntensity:1});
 const sup=(v,n)=>{const k=Math.pow(Math.pow(Math.abs(v.x),n)+Math.pow(Math.abs(v.y),n)+Math.pow(Math.abs(v.z),n),-1/n);return v.multiplyScalar(k)};
@@ -59,7 +61,7 @@ function mascara(f){const g=new T.Group(),m=M(0x15110e,{roughness:.6});const y=.
 
 export class Boneco{
   constructor(look,o={}){
-    this.g=new T.Group();this.c=new T.Group();this.g.add(this.c);this.look=null;this.mask=false;this.crown=false;this.t=Math.random()*9;this.pisca=1+Math.random()*3;this.pulo=0;this.ama=0;this.vel=0;this.pose='pe';this.poseK=0;this.olhar=0;this.op=o;
+    this.g=new T.Group();this.g.userData.vivo=1;this.c=new T.Group();this.g.add(this.c);this.look=null;this.mask=false;this.crown=false;this.t=Math.random()*9;this.pisca=1+Math.random()*3;this.pulo=0;this.ama=0;this.vel=0;this.pose='pe';this.poseK=0;this.olhar=0;this.op=o;
     this.vestir(look,false,false);
   }
   vestir(look,mask,crown){
@@ -99,7 +101,7 @@ export class Boneco{
     nova('inocente',g=>{g.add(TO(.055,.03,P,Math.PI*2,.03,-.02,0))});
     this.bX=alt;this.gota=E(.075,M(0x9fe0ff,{roughness:.05,envMapIntensity:1.6}),.5,.42,frente(f,.44,.3)+.06,.8,1.25,.6,12);this.gota.visible=false;R.add(this.gota);this.hum='';this.v={e:1,p:1,l:0,s:0,a:0,j:0,y:0};
     [-1,1].forEach(s=>{const x=s*.46,y=.0;const b=E(.1,M(0xff7f8f,{transparent:true,opacity:.38,roughness:.8}),x,y,frente(f,x,y)-.015,1,.75,.35,16);b.rotation.y=s*.55;R.add(b)});
-    this.ace=null;if(!crown&&!(mask&&(ac===2||ac===12))){this.ace=acessorio(ac,f);tr.add(this.ace)}if(crown)tr.add(coroa(f));
+    this.ace=null;if(!crown&&!(mask&&(ac===2||ac===12))){this.ace=acessorio(ac,f);if(JUNTA.f)JUNTA.f(this.ace);tr.add(this.ace)}if(crown){const k=coroa(f);if(JUNTA.f)JUNTA.f(k);tr.add(k)}
     /* bracinhos e pés */
     this.br=[-1,1].map(s=>{const p=new T.Group();p.position.set(s*(f===1?.7:.72),.02,.06);const a=CAP(.125,.24,cm,s*.05,-.17,0);p.add(a);p.rotation.z=s*.38;tr.add(p);return p});
     this.pes=[-1,1].map(s=>{const p=E(.2,cd,s*.3,.13,.08,1,.7,1.35,20);this.c.add(p);return p});
