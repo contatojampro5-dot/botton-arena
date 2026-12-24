@@ -6,6 +6,9 @@ import {X,Z} from './casa.js';
 /* ===== O golpe, dentro da própria casa. Só passa no celular de quem congelou e de quem foi congelado; a TV nunca mostra ===== */
 const sua=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},cl=u=>Math.max(0,Math.min(1,u)),mix=(a,b,k)=>a+(b-a)*k,arco=u=>u<=0||u>=1?0:Math.sin(u*Math.PI),mola=(e,f=16,d=6)=>e<=0?0:1-Math.exp(-e*d)*Math.cos(e*f),fr=(t,a,b)=>cl((t-a)/(b-a)),ent=(t,a,b)=>sua(fr(t,a,b)),forte=u=>1-Math.pow(1-cl(u),3);
 export const DUR=6.4,NG=5;export const GELOU=[3.15,3.55,3.05,3.75,3.35];
+/* a cena tem 6,4 s de material; no jogo passa só o corte: [de, até, velocidade]. Quem ataca vê pouco mais de 1 s, a vítima vê uns 2,5 s */
+export const CORTE={rapido:[[[2.2,3.4,1.15]],[[2.05,2.45,1.1],[3.5,4.25,1.1]],[[2.65,3.75,1.05]],[[3.3,4.4,1.05]],[[2.15,2.55,1.1],[3.3,4.05,1.1]]],
+ vitima:[[[1.6,2.3,1.7],[2.3,3.7,1.1],[4.75,5.6,1.3]],[[1.2,2.3,2],[2.3,2.55,1],[3.5,5.1,1.25]],[[1.5,2.75,2],[2.75,3.9,1.05],[4.2,4.9,1.2]],[[1.3,3.4,2.4],[3.4,4.3,1],[4.6,5.4,1.3]],[[1.2,2.3,1.900],[2.3,2.65,1],[3.3,4.4,1.2],[4.95,5.4,1]]]};
 const E0=1.55,GELO=new T.Color(0x9adcff),V1=new T.Vector3(),V2=new T.Vector3(),Q1=new T.Quaternion(),Q2=new T.Quaternion();
 /* onde cada cena acontece: x, y do mapa e giro da câmera */
 const LUGAR=[[34.6,16.4,0],[32.4,4.6,0],[22.4,13.7,0],[22.5,41.55,Math.PI],[29.6,52.6,0]];
@@ -48,6 +51,9 @@ export class Golpe{
     const bn=add('bneve',G()),ma=M(0x5b3a20,{roughness:.9}),cc=M(0xe0263b,{roughness:1});bn.add(esf(2.1,nv,0,1.55,0,30));{const t=new T.Mesh(new T.TorusGeometry(1.25,.3,10,28),cc);t.rotation.x=Math.PI/2;t.position.y=3.3;bn.add(t,cx(.5,1.4,.2,cc,.7,2.6,1.5,.08))}[[2.6,1.900],[1.900,2.1],[1.2,2.1]].forEach(q=>bn.add(esf(.17,pt,0,q[0],q[1]-.02,10)));[-1,1].forEach(k=>{const a=cil(.09,.07,2.200,ma,k*2.600,2.4,.2,7);a.rotation.z=-k*1.05;const e=cil(.05,.04,.7,ma,k*3.200,2.9,.2,6);e.rotation.z=k*.2;bn.add(a,e)});
     const ce=add('cen',new T.Mesh(new T.ConeGeometry(.2,1.05,12),M(0xff8a2a,{roughness:.6})));ce.castShadow=true;const cm=add('camera',G());cm.add(cx(1.1,.75,.5,pt,0,0,0,.1),cil(.28,.28,.35,me,0,0,-.35,20),cx(.3,.2,.3,me,.25,.45,0,.04));cm.children[1].rotation.x=Math.PI/2;
   }
+  corta(modo){this.ct=modo?CORTE[modo][this.cn]:null;this.pt=-1;this.dur=this.ct?this.ct.reduce((a,q)=>a+(q[1]-q[0])/q[2],0):DUR}
+  /* tempo do relógio -> tempo da cena */
+  tempo(x){this.vz=1;this.resta=this.dur-x;this.ja=x;if(!this.ct)return x;let k=0;for(const q of this.ct){const d=(q[1]-q[0])/q[2];if(x<d||k===this.ct.length-1){if(k!==this.pt){this.pt=k;this.ini=false;this.salto=true}this.vz=q[2];return Math.min(q[1],q[0]+x*q[2])}x-=d;k++}}
   poe(lk,lv,cn){
     [this.K,this.V].forEach(b=>b&&this.g.remove(b.g));const K=this.K=new Boneco(lk),V=this.V=new Boneco(lv);[K,V].forEach(b=>{b.g.scale.setScalar(E0);this.g.add(b.g);b.pisca=1e9;b.c.traverse(m=>{if(m.isMesh)m.castShadow=false});b.g.updateMatrixWorld(true);this.contorna(b);b.tin=[];b.c.traverse(m=>{if(m.isMesh&&m.material.side===T.BackSide)b.tin.push(m)});b.c.traverse(m=>{if(m.isMesh&&m.material.isMeshStandardMaterial){m.material=m.material.clone();m.cor0=m.material.color.clone()}})});
     this.cn=((cn|0)%NG+NG)%NG;const L=LUGAR[this.cn];this.g.position.set(X(L[0]),0,Z(L[1]));this.g.rotation.y=L[2];this.g.visible=this.L.visible=true;this.g.updateMatrixWorld(true);Object.keys(this.A).forEach(k=>{const o=this.A[k];o.visible=false;o.rotation.set(0,0,0);o.scale.set(1,1,1);o.position.set(0,0,0)});this.A.placa.position.set(0,1.9,0);this.L.children.forEach(m=>m.visible=false);this.gk=-1;this.ev={};this.tb=0;this.te=0;this.ini=false;this.tm='';V.g.quaternion.identity();V.g.rotation.order=K.g.rotation.order='YXZ';
@@ -61,7 +67,8 @@ export class Golpe{
   bloco(e,x,y,z){const b=this.A.bloco;b.visible=e>0;if(e>0){const k=mola(e,20,8);b.scale.set(k,k*(1+Math.exp(-e*9)*.22),k);b.position.set(x,y,z)}}
   /* a lente em coordenadas da cena, para grudar alguém no vidro */
   naLente(b,dist,dx,dy,giro){this.cam.updateMatrixWorld(true);V1.set(dx,dy,-dist).applyMatrix4(this.cam.matrixWorld);this.g.worldToLocal(V1);b.g.position.copy(V1);this.g.getWorldQuaternion(Q1).invert();Q2.setFromAxisAngle(V2.set(0,0,1),giro);b.g.quaternion.copy(Q1).multiply(this.cam.quaternion).multiply(Q2)}
-  quadro(t,dt,asp,toca,te){
+  quadro(t,dt,asp,toca,tr){
+    const te=this.tempo(tr);dt*=this.vz;if(this.salto){this.salto=false;toca=null}
     this.te=te;const K=this.K,V=this.V,som=k=>toca&&toca(k),P=[];[K,V].forEach(b=>{b.vel=0;b.pose='pe';b.mira=null;b.humor='neutro';b.g.visible=true;b.g.scale.setScalar(E0);b.g.rotation.set(0,0,0)});this.uma('ini',()=>som('faca'));this.duro=false;this.asp=asp;this.L.children.forEach(m=>m.visible=false);Object.keys(this.A).forEach(k=>this.A[k].visible=false);this.sb=[1,1];
     if(this.cam.aspect!==asp){this.cam.aspect=asp;this.cam.updateProjectionMatrix()}
     const c=this['g'+this.cn](te,t,dt,som,P);K.anima(dt,t);if(!this.duro)V.anima(dt,t);P.forEach(f=>f());this.fg.anima(dt);
@@ -69,8 +76,8 @@ export class Golpe{
     /* c: {o:alvo, d:direção, w:largura que precisa caber, tr, r} */
     const tg=Math.tan(this.cam.fov*Math.PI/360),D=Math.max(c.w/(2*tg*asp),(c.h||c.w*.9)/(2*tg));V1.set(...c.d).normalize().multiplyScalar(D).add(V2.set(...c.o));V2.set(...c.o);const r=!this.ini||c.corte?1:1-Math.exp(-dt*(c.r||6));this.p.lerp(V1,r);this.a.lerp(V2,r);this.ini=true;V1.copy(this.p);if(c.tr){V1.x+=(Math.random()-.5)*c.tr;V1.y+=(Math.random()-.5)*c.tr}this.g.localToWorld(V1);this.cam.position.copy(V1);this.g.localToWorld(V2.copy(this.a));this.cam.lookAt(V2);if(c.gi)this.cam.rotateZ(c.gi);this.cam.updateMatrixWorld(true);if(this.dep){this.dep();this.dep=null}
     /* lente */
-    this.L.position.copy(this.cam.position);this.L.quaternion.copy(this.cam.quaternion);const H=2*tg,W=H*asp,pl=(m,op,w,h,x=0,y=0)=>{m.visible=op>.01;m.material.opacity=op;m.scale.set(w,h,1);m.position.set(x,y,-1)};const ge=Math.max(c.gea||0,0);pl(this.gea,ge,W*1.02,H*1.02);if(c.tri)pl(this.tri,c.tri[0],W*1.25,W*1.25,c.tri[1]||0,c.tri[2]||0);if(c.fot)pl(this.fot,1,W*1.0,H*1.0);const ab=1-sua(te/.18)+(te>DUR-.22?sua((te-DUR+.22)/.2):0);pl(this.cla,Math.max(c.cla||0,ab),W*1.1,H*1.1);this.cla.material.color.setHex(c.cla>ab?0xffffff:0x070a18);
-    return te>=DUR}
+    this.L.position.copy(this.cam.position);this.L.quaternion.copy(this.cam.quaternion);const H=2*tg,W=H*asp,pl=(m,op,w,h,x=0,y=0)=>{m.visible=op>.01;m.material.opacity=op;m.scale.set(w,h,1);m.position.set(x,y,-1)};const ge=Math.max(c.gea||0,0);pl(this.gea,ge,W*1.02,H*1.02);if(c.tri)pl(this.tri,c.tri[0],W*1.25,W*1.25,c.tri[1]||0,c.tri[2]||0);if(c.fot)pl(this.fot,1,W*1.0,H*1.0);const ab=1-sua((this.ja+.03)/.1)+(this.resta<.12?sua(1-this.resta/.12):0);pl(this.cla,Math.max(c.cla||0,ab),W*1.1,H*1.1);this.cla.material.color.setHex(c.cla>ab?0xffffff:0x070a18);
+    return this.resta<=0}
 
   /* ---------- 0. Presente: a luva vem na direção da tela, e a vítima vem junto ---------- */
   g0(te,t,dt,som,P){
